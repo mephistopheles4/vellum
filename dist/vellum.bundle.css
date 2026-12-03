@@ -649,7 +649,7 @@
   width: 24px;
   height: 24px;
   flex: none;
-  color: var(--vl-ink);
+  color: inherit;
   stroke: currentColor;
   stroke-width: 1.5;
   stroke-linecap: square;
