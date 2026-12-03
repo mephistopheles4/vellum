@@ -1,0 +1,3 @@
+# Store and check out LF across Linux and Windows.
+* text=auto eol=lf
+*.woff2 binary
