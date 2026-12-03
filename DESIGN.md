@@ -213,14 +213,15 @@ Every interactive primitive is keyboard-accessible, avoids inline JS style mutat
 - **Two-Step Reset & Mechanical Toggle:** Reset buttons escalate from bordered chip -> caution `CONFIRM RESET?` state -> `UNDO RESET`; boolean tracks pair an uppercase label with a rectangular `24x14px` sliding track and `8x8px` square knob.
 
 ### Chips
-- **Style:** `1px` solid Charcoal Ink border over transparent cotton paper (`6px 12px` padding), switching on hover to Signal Ochre border and 7% caution wash, and solid Charcoal Ink fill when active (`ALL FRAMES` / `CAUGHT`).
+- **Style:** Unified `30px` height (`0 12px` padding; `30x30px` square with `16px` stroke icon for the header scheme toggle) with `1px` solid Charcoal Ink border over transparent cotton paper, shifting on hover to Signal Ochre ink/border with 7% caution wash, and solid Charcoal Ink fill when active (`ALL FRAMES` / `CAUGHT`).
 
 ### Cards / Containers & Dialogs
 - **Style:** Square `0px` corners with bold `2px` outer ink borders (`.vl-sheet`, `.plate-band`), `36px` internal padding on full sheets, or fanned rotated backing layers over the drafting field.
 - **Dialogs:** Native `<dialog>` elements fade in cleanly (`150ms` via `@starting-style`), pairing subtle `1px` (`--vl-ink-30`) sheet framing and fanned backing layers with titleblock metadata grids and backdrop click-to-close.
 
-### Inputs / Fields
+### Inputs, Checkboxes & Fields
 - **Style:** `36px` height, calm `1px` `--vl-ink-55` border over opaque cotton paper (`0px` corners), darkening crisp border ink on hover (`--vl-ink`) without muddy gray fills, and shifting to `--vl-ground` when disabled.
+- **Checkboxes:** Crisp `16x16px` square drafting checkboxes (`appearance: none`, `1.5px` `--vl-ink-55` border, `--vl-caution` border on hover, solid `--vl-ink` fill with `--vl-paper` stroke check when ticked).
 - **Focus & Invalid:** Keyboard focus activates a `1.5px` `--vl-structure` outline; invalid inputs thicken the stroke to `2px` bold failure weight (`--vl-failure`) paired with explicit label text.
 
 ### Tabs & Split Panes

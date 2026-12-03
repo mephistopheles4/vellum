@@ -259,12 +259,18 @@
 
 /* CHIPS & BUTTONS --------------------------------------------------------- */
 .vl-tool-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  height: 30px;
   font-family: var(--vl-font-mono);
   font-size: var(--vl-t-micro);
+  line-height: 1;
   text-transform: uppercase;
   letter-spacing: var(--vl-track-label);
   font-weight: 500;
-  padding: 6px var(--vl-s2);
+  padding: 0 var(--vl-s2);
   border: var(--vl-rule-hair) solid var(--vl-ink);
   color: var(--vl-ink);
   background: transparent;
@@ -288,9 +294,9 @@
 }
 
 .vl-tool-chip--on:hover {
-  background-color: var(--vl-ink);
+  background-color: var(--vl-ink-80);
   color: var(--vl-paper);
-  border-color: var(--vl-ink);
+  border-color: var(--vl-ink-80);
 }
 
 .vl-tool-chip--ghost {
@@ -313,16 +319,15 @@
 }
 
 .vl-tool-chip--scheme {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 5px;
+  width: 30px;
+  height: 30px;
+  padding: 0;
 }
 
 .vl-tool-chip--scheme svg {
   display: block;
-  width: 20px;
-  height: 20px;
+  width: 16px;
+  height: 16px;
 }
 
 .vl-tool-chip--scheme[aria-pressed="true"] .vl-scheme-moon,

@@ -560,7 +560,8 @@
   font-weight: 600;
   line-height: 1.3;
   color: var(--vl-ink);
-  transition: background-color var(--vl-dur-fast) var(--vl-ease);
+  transition: background-color var(--vl-dur-fast) var(--vl-ease),
+              color var(--vl-dur-fast) var(--vl-ease);
 }
 .vl-disclosure > summary::-webkit-details-marker {
   display: none;
@@ -585,7 +586,11 @@
   transform: rotate(45deg);
 }
 .vl-disclosure > summary:hover {
-  background-color: var(--vl-ground);
+  background-color: var(--vl-wash-caution);
+  color: var(--vl-caution);
+}
+.vl-disclosure > summary:hover::after {
+  border-color: var(--vl-caution);
 }
 .vl-disclosure::details-content {
   height: 0;
@@ -685,22 +690,62 @@
   display: inline-flex;
   align-items: center;
   gap: var(--vl-s2);
-  min-height: var(--vl-s3);
+  min-height: 24px;
   font-size: var(--vl-t-body);
   color: var(--vl-ink);
   cursor: pointer;
 }
-.vl-check > input {
+.vl-check > input[type="checkbox"] {
+  -webkit-appearance: none;
+  appearance: none;
+  position: relative;
   flex: none;
-  width: var(--vl-s3);
-  height: var(--vl-s3);
+  box-sizing: border-box;
+  width: 16px;
+  height: 16px;
   margin: 0;
-  accent-color: var(--vl-ink);
+  background-color: var(--vl-paper);
+  border: var(--vl-rule-thin) solid var(--vl-ink-55);
+  border-radius: var(--vl-radius);
   cursor: inherit;
+  transition: background-color var(--vl-dur-fast) var(--vl-ease),
+              border-color var(--vl-dur-fast) var(--vl-ease);
+}
+.vl-check > input[type="checkbox"]::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 1px;
+  width: 4px;
+  height: 8px;
+  border-right: 1.75px solid var(--vl-paper);
+  border-bottom: 1.75px solid var(--vl-paper);
+  transform: rotate(40deg);
+  opacity: 0;
+  transition: opacity var(--vl-dur-fast) var(--vl-ease);
+}
+.vl-check:hover > input[type="checkbox"]:not(:disabled),
+.vl-check > input[type="checkbox"]:hover:not(:disabled) {
+  border-color: var(--vl-caution);
+}
+.vl-check > input[type="checkbox"]:checked {
+  background-color: var(--vl-ink);
+  border-color: var(--vl-ink);
+}
+.vl-check > input[type="checkbox"]:checked::after {
+  opacity: 1;
 }
 .vl-check:has(> input:disabled) {
   color: var(--vl-ink-70);
   cursor: not-allowed;
+}
+.vl-check > input[type="checkbox"]:disabled {
+  background-color: var(--vl-ground);
+  border-color: var(--vl-ink-30);
+}
+.vl-check > input[type="checkbox"]:checked:disabled {
+  background-color: var(--vl-ink-55);
+  border-color: var(--vl-ink-55);
 }
 .vl-check > input[aria-invalid="true"] {
   outline: var(--vl-rule-bold) solid var(--vl-failure);
