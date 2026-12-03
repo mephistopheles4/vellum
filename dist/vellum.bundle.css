@@ -819,9 +819,11 @@
   box-shadow: none;
   font-family: var(--vl-font-prose);
   opacity: 1;
-  translate: none;
-  transition: opacity var(--vl-dur-med) var(--vl-ease),
-              translate var(--vl-dur-med) var(--vl-ease);
+  transition: opacity 150ms var(--vl-ease);
+}
+.vl-dialog:focus,
+.vl-dialog:focus-visible {
+  outline: none;
 }
 .vl-dialog::before,
 .vl-dialog::after {
@@ -831,18 +833,16 @@
   z-index: 0;
   border: var(--vl-rule-hair) solid var(--vl-ink-30);
   box-shadow: var(--vl-shadow-panel);
-  transition: transform 280ms var(--vl-ease) 40ms,
-              opacity var(--vl-dur-med) var(--vl-ease);
 }
 .vl-dialog::before {
-  inset: -4px 8px 8px -8px;
+  inset: -3px 6px 6px -6px;
   background-color: var(--vl-paper);
-  transform: rotate(-1.1deg);
+  transform: rotate(-0.8deg);
 }
 .vl-dialog::after {
-  inset: 8px -6px -8px 6px;
+  inset: 6px -5px -6px 5px;
   background-color: var(--vl-surface);
-  transform: rotate(0.7deg);
+  transform: rotate(0.55deg);
 }
 .vl-dialog--wide {
   width: min(87.5rem, calc(100vw - 2 * var(--vl-s3)));
@@ -851,14 +851,14 @@
   position: relative;
   z-index: 1;
   background-color: var(--vl-paper);
-  border: var(--vl-rule-bold) solid var(--vl-ink);
+  border: var(--vl-rule-hair) solid var(--vl-ink-30);
   box-shadow: var(--vl-shadow-overlay);
   max-height: calc(100vh - 2 * var(--vl-s3));
   overflow: auto;
 }
 .vl-dialog:not(:has(> .vl-tool-sheet)) {
   background: var(--vl-paper);
-  border: var(--vl-rule-bold) solid var(--vl-ink);
+  border: var(--vl-rule-hair) solid var(--vl-ink-30);
   box-shadow: var(--vl-shadow-overlay);
   overflow: auto;
 }
@@ -869,69 +869,77 @@
 @starting-style {
   .vl-dialog[open] {
     opacity: 0;
-    translate: 0 var(--vl-s1);
   }
-  .vl-dialog[open]::before,
-  .vl-dialog[open]::after {
-    transform: rotate(0deg);
-    opacity: 0;
+  .vl-dialog[open]::backdrop {
+    background: transparent;
   }
 }
 .vl-dialog::backdrop {
   background: var(--vl-scrim);
+  transition: background-color 150ms var(--vl-ease);
 }
 
 .vl-disclosure {
   border: var(--vl-rule-hair) solid var(--vl-ink-30);
+  background-color: var(--vl-paper);
   interpolate-size: allow-keywords;
   transition: border-color var(--vl-dur-fast) var(--vl-ease);
 }
 .vl-disclosure--quiet {
   border: 0;
+  border-bottom: var(--vl-rule-hair) solid var(--vl-ink-12);
+  background-color: transparent;
 }
 .vl-disclosure[open] {
-  border-color: var(--vl-ink);
+  border-color: var(--vl-ink-55);
 }
 .vl-disclosure--quiet[open] {
-  border-color: transparent;
+  border-color: var(--vl-ink-30);
 }
 .vl-disclosure > summary {
   display: flex;
   align-items: center;
-  gap: var(--vl-s1);
-  min-height: var(--vl-s4);
+  gap: var(--vl-s2);
+  min-height: 44px;
   padding: var(--vl-s1) var(--vl-s2);
   cursor: pointer;
   list-style: none;
-  font-family: var(--vl-font-mono);
-  font-size: var(--vl-t-micro);
-  text-transform: uppercase;
-  letter-spacing: var(--vl-track-label);
-  font-weight: 500;
-  color: var(--vl-ink-70);
+  font-family: var(--vl-font-heading);
+  font-size: var(--vl-t-annot);
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--vl-ink);
+  transition: background-color var(--vl-dur-fast) var(--vl-ease);
 }
 .vl-disclosure > summary::-webkit-details-marker {
   display: none;
 }
-.vl-disclosure > summary::before {
-  content: "\25B8";
-  color: var(--vl-ink-70);
-  display: inline-block;
-  transition: rotate var(--vl-dur-fast) var(--vl-ease);
+.vl-disclosure > summary::after {
+  content: "";
+  flex: none;
+  margin-left: auto;
+  width: 7px;
+  height: 7px;
+  border-right: var(--vl-rule-thin) solid var(--vl-ink-70);
+  border-bottom: var(--vl-rule-thin) solid var(--vl-ink-70);
+  transform: rotate(-45deg);
+  transition: transform var(--vl-dur-fast) var(--vl-ease),
+              border-color var(--vl-dur-fast) var(--vl-ease);
 }
 .vl-disclosure[open] > summary {
-  color: var(--vl-ink);
+  border-bottom: var(--vl-rule-hair) solid var(--vl-ink-12);
 }
-.vl-disclosure[open] > summary::before {
-  rotate: 90deg;
+.vl-disclosure[open] > summary::after {
+  border-color: var(--vl-structure);
+  transform: rotate(45deg);
 }
 .vl-disclosure > summary:hover {
-  background: var(--vl-wash-neutral);
+  background-color: var(--vl-ground);
 }
 .vl-disclosure::details-content {
   height: 0;
   overflow: clip;
-  transition: height 200ms var(--vl-ease), content-visibility 200ms allow-discrete;
+  transition: height 180ms var(--vl-ease), content-visibility 180ms allow-discrete;
 }
 .vl-disclosure[open]::details-content {
   height: auto;
@@ -940,7 +948,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--vl-space-row);
-  padding: var(--vl-space-row) var(--vl-s2) var(--vl-space-section);
+  padding: var(--vl-s2) var(--vl-s2) var(--vl-s3);
 }
 
 .vl-field {
@@ -971,13 +979,12 @@
   padding: 0 var(--vl-s2);
   color: var(--vl-ink);
   background-color: var(--vl-paper);
-  border: var(--vl-rule-thin) solid var(--vl-ink);
+  border: var(--vl-rule-hair) solid var(--vl-ink-55);
   border-radius: var(--vl-radius);
   font-family: var(--vl-font-prose);
   font-size: var(--vl-t-body);
   line-height: 1.5;
-  transition: background-color var(--vl-dur-fast) var(--vl-ease),
-              border-color var(--vl-dur-fast) var(--vl-ease);
+  transition: border-color var(--vl-dur-fast) var(--vl-ease);
 }
 .vl-textarea {
   height: auto;
@@ -993,11 +1000,22 @@
 .vl-input:hover:not(:disabled),
 .vl-select:hover:not(:disabled),
 .vl-textarea:hover:not(:disabled) {
-  background-color: var(--vl-wash-neutral);
+  border-color: var(--vl-ink);
+}
+.vl-input:focus,
+.vl-input:focus-visible,
+.vl-select:focus,
+.vl-select:focus-visible,
+.vl-textarea:focus,
+.vl-textarea:focus-visible {
+  border-color: var(--vl-structure);
+  outline: var(--vl-rule-thin) solid var(--vl-structure);
+  outline-offset: -1px;
 }
 .vl-input:disabled,
 .vl-select:disabled,
 .vl-textarea:disabled {
+  background-color: var(--vl-ground);
   color: var(--vl-ink-70);
   border-color: var(--vl-ink-30);
   cursor: not-allowed;

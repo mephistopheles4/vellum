@@ -217,11 +217,11 @@ Every interactive primitive is keyboard-accessible, avoids inline JS style mutat
 
 ### Cards / Containers & Dialogs
 - **Style:** Square `0px` corners with bold `2px` outer ink borders (`.vl-sheet`, `.plate-band`), `36px` internal padding on full sheets, or fanned rotated backing layers over the drafting field.
-- **Dialogs:** Native `<dialog>` elements reveal with subtle `6px` vertical settle (`240ms` via `@starting-style`), crisp `2px` ink border, titleblock metadata grid, and backdrop click-to-close.
+- **Dialogs:** Native `<dialog>` elements fade in cleanly (`150ms` via `@starting-style`), pairing subtle `1px` (`--vl-ink-30`) sheet framing and fanned backing layers with titleblock metadata grids and backdrop click-to-close.
 
 ### Inputs / Fields
-- **Style:** `36px` height, `1.5px` ink border, sharp `0px` corners, crisp cotton paper background switching to neutral 7% wash on hover.
-- **Focus & Invalid:** Keyboard focus activates a `2px` solid `--vl-focus` ring offset by `2px`; invalid inputs thicken the stroke from `1.5px` to `2px` bold failure weight (`--vl-failure`) paired with explicit label text.
+- **Style:** `36px` height, calm `1px` `--vl-ink-55` border over opaque cotton paper (`0px` corners), darkening crisp border ink on hover (`--vl-ink`) without muddy gray fills, and shifting to `--vl-ground` when disabled.
+- **Focus & Invalid:** Keyboard focus activates a `1.5px` `--vl-structure` outline; invalid inputs thicken the stroke to `2px` bold failure weight (`--vl-failure`) paired with explicit label text.
 
 ### Tabs & Split Panes
 - **Style:** Horizontal tabs with `1px` baseline and `2px` solid Charcoal Ink active indicator (`12px 24px` padding), supporting `ArrowLeft`/`ArrowRight`/`Home`/`End` keyboard focus movement and neutral wash hover.
