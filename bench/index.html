@@ -387,18 +387,20 @@
 </main>
 
 <dialog id="vl-schedule-dialog" class="vl-dialog" aria-labelledby="schedule-dialog-title">
-  <header class="dialog-head">
-    <h2 id="schedule-dialog-title" class="vl-h3">Schedule A — Upstream Token &amp; Delivery Terms</h2>
-    <button type="button" class="vl-tool-chip" data-vl-dialog-close="">CLOSE [ESC]</button>
-  </header>
-  <div class="dialog-body">
-    <div class="vl-titleblock">
-      <div class="vl-titleblock-cell"><span class="vl-label">PREFIX</span><strong class="vl-annot">--vl-* / .vl-*</strong></div>
-      <div class="vl-titleblock-cell"><span class="vl-label">THEMES</span><strong class="vl-annot">SHEET (DEFAULT) / SITE</strong></div>
-      <div class="vl-titleblock-cell"><span class="vl-label">SCHEME</span><strong class="vl-annot">@media screen ONLY</strong></div>
+  <div class="vl-tool-sheet">
+    <header class="dialog-head">
+      <h2 id="schedule-dialog-title" class="vl-h3">Schedule A — Upstream Token &amp; Delivery Terms</h2>
+      <button type="button" class="vl-tool-chip" data-vl-dialog-close="">CLOSE [ESC]</button>
+    </header>
+    <div class="dialog-body">
+      <div class="vl-titleblock">
+        <div class="vl-titleblock-cell"><span class="vl-label">PREFIX</span><strong class="vl-annot">--vl-* / .vl-*</strong></div>
+        <div class="vl-titleblock-cell"><span class="vl-label">THEMES</span><strong class="vl-annot">SHEET (DEFAULT) / SITE</strong></div>
+        <div class="vl-titleblock-cell"><span class="vl-label">SCHEME</span><strong class="vl-annot">@media screen ONLY</strong></div>
+      </div>
+      <p class="vl-body">1. Consumers import either the modular cascade (<code>styles.css</code>) or concatenated offline artifacts (<code>dist/vellum.bundle.css</code> + <code>dist/vellum.behaviours.js</code>) without forking local overrides.</p>
+      <p class="vl-body">2. Print and slide decks resolve strictly against light cotton paper; OS dark preferences never override explicit <code>[data-vl-scheme="dark"]</code> selection.</p>
     </div>
-    <p class="vl-body">1. Consumers import either the modular cascade (<code>styles.css</code>) or concatenated offline artifacts (<code>dist/vellum.bundle.css</code> + <code>dist/vellum.behaviours.js</code>) without forking local overrides.</p>
-    <p class="vl-body">2. Print and slide decks resolve strictly against light cotton paper; OS dark preferences never override explicit <code>[data-vl-scheme="dark"]</code> selection.</p>
   </div>
 </dialog>
 </body>

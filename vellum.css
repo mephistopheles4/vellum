@@ -459,38 +459,73 @@
 }
 
 .vl-dialog {
-  --vl-sheets-flat: 0 0 0 -1px var(--vl-paper), 0 0 0 0 var(--vl-ink-55), 0 0 0 -1px var(--vl-paper), 0 0 0 0 var(--vl-ink-30), 0 4px 8px rgb(0 0 0 / 0);
-  --vl-sheets-fanned: 5px 5px 0 -1px var(--vl-paper), 5px 5px 0 0 var(--vl-ink-55), 10px 10px 0 -1px var(--vl-paper), 10px 10px 0 0 var(--vl-ink-30), var(--vl-shadow-overlay);
   box-sizing: border-box;
   width: min(60rem, calc(100vw - 2 * var(--vl-s3)));
   max-height: calc(100vh - 2 * var(--vl-s3));
   padding: 0;
-  overflow: auto;
+  overflow: visible;
   color: var(--vl-ink);
-  background: var(--vl-paper);
-  border: var(--vl-rule-bold) solid var(--vl-ink);
-  box-shadow: var(--vl-sheets-flat);
+  background: transparent;
+  border: 0;
+  box-shadow: none;
   font-family: var(--vl-font-prose);
   opacity: 1;
   translate: none;
   transition: opacity var(--vl-dur-med) var(--vl-ease),
-              translate var(--vl-dur-med) var(--vl-ease),
-              box-shadow 320ms var(--vl-ease) 60ms;
+              translate var(--vl-dur-med) var(--vl-ease);
+}
+.vl-dialog::before,
+.vl-dialog::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+  border: var(--vl-rule-hair) solid var(--vl-ink-30);
+  box-shadow: var(--vl-shadow-panel);
+  transition: transform 280ms var(--vl-ease) 40ms,
+              opacity var(--vl-dur-med) var(--vl-ease);
+}
+.vl-dialog::before {
+  inset: -4px 8px 8px -8px;
+  background-color: var(--vl-paper);
+  transform: rotate(-1.1deg);
+}
+.vl-dialog::after {
+  inset: 8px -6px -8px 6px;
+  background-color: var(--vl-surface);
+  transform: rotate(0.7deg);
 }
 .vl-dialog--wide {
   width: min(87.5rem, calc(100vw - 2 * var(--vl-s3)));
 }
 .vl-dialog > .vl-tool-sheet {
-  border: 0;
+  position: relative;
+  z-index: 1;
+  background-color: var(--vl-paper);
+  border: var(--vl-rule-bold) solid var(--vl-ink);
+  box-shadow: var(--vl-shadow-overlay);
+  max-height: calc(100vh - 2 * var(--vl-s3));
+  overflow: auto;
 }
-.vl-dialog[open] {
-  box-shadow: var(--vl-sheets-fanned);
+.vl-dialog:not(:has(> .vl-tool-sheet)) {
+  background: var(--vl-paper);
+  border: var(--vl-rule-bold) solid var(--vl-ink);
+  box-shadow: var(--vl-shadow-overlay);
+  overflow: auto;
+}
+.vl-dialog:not(:has(> .vl-tool-sheet))::before,
+.vl-dialog:not(:has(> .vl-tool-sheet))::after {
+  display: none;
 }
 @starting-style {
   .vl-dialog[open] {
     opacity: 0;
     translate: 0 var(--vl-s1);
-    box-shadow: var(--vl-sheets-flat);
+  }
+  .vl-dialog[open]::before,
+  .vl-dialog[open]::after {
+    transform: rotate(0deg);
+    opacity: 0;
   }
 }
 .vl-dialog::backdrop {
