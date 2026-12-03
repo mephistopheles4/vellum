@@ -1,0 +1,201 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-03T01:06:00.000Z",
+  "title": "Design System: Vellum",
+  "extensions": {
+    "colorMeta": {
+      "structure-cobalt": {
+        "role": "primary",
+        "displayName": "Structure Cobalt",
+        "canonical": "#1b5788",
+        "tonalRamp": ["#0a2338", "#103452", "#16466d", "#1b5788", "#3d74a1", "#6fa9d1", "#adcfe6", "#eaf0f6"]
+      },
+      "prussian-deep": {
+        "role": "secondary",
+        "displayName": "Prussian Deep",
+        "canonical": "#0d2636",
+        "tonalRamp": ["#06131c", "#091b27", "#0d2636", "#163a52", "#265574", "#4f7f9e", "#9fc0d6", "#d8e8ee"]
+      },
+      "signal-ochre": {
+        "role": "tertiary",
+        "displayName": "Signal Ochre",
+        "canonical": "#a1500c",
+        "tonalRamp": ["#3d1e04", "#5c2d06", "#7e3e09", "#a1500c", "#bf6d21", "#d98a3c", "#ebc092", "#f9ece0"]
+      },
+      "nominal-pine": {
+        "role": "tertiary",
+        "displayName": "Nominal Pine",
+        "canonical": "#1a6d3d",
+        "tonalRamp": ["#092a17", "#0f4023", "#145730", "#1a6d3d", "#2c8a53", "#4fae6d", "#94d1a8", "#e3f2e8"]
+      },
+      "failure-redline": {
+        "role": "tertiary",
+        "displayName": "Failure Redline",
+        "canonical": "#c42d14",
+        "tonalRamp": ["#4a1006", "#70190a", "#99230f", "#c42d14", "#dc4d33", "#ef6f52", "#f6a997", "#fce7e2"]
+      },
+      "cotton-paper": {
+        "role": "neutral",
+        "displayName": "Cotton Paper",
+        "canonical": "#f7f8f5",
+        "tonalRamp": ["#14171c", "#343942", "#59606c", "#848b97", "#b4b9bf", "#d8dbd5", "#f1f2ee", "#f7f8f5"]
+      },
+      "drafting-ground": {
+        "role": "neutral",
+        "displayName": "Drafting Ground",
+        "canonical": "#f1f2ee",
+        "tonalRamp": ["#100e0d", "#2c2f33", "#50555c", "#7c8188", "#aeb2b7", "#d3d6d1", "#e6e8e3", "#f1f2ee"]
+      },
+      "charcoal-ink": {
+        "role": "neutral",
+        "displayName": "Charcoal Ink",
+        "canonical": "#14171c",
+        "tonalRamp": ["#14171c", "#232830", "#3a404c", "#596170", "#818998", "#afb5c0", "#d8dce2", "#f7f8f5"]
+      },
+      "technical-film": {
+        "role": "neutral",
+        "displayName": "Technical Film",
+        "canonical": "#eaf0f6",
+        "tonalRamp": ["#0d1924", "#1b3145", "#2d4c69", "#4b6c8b", "#7795b0", "#a6bed4", "#d1e0ee", "#eaf0f6"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display Wordmark", "purpose": "Sheet masthead title (Archivo Black, uppercase)." },
+      "headline": { "displayName": "Headline", "purpose": "Sheet section headers, ledger headers, and editorial titles (Archivo 700)." },
+      "title": { "displayName": "Title", "purpose": "Panel titles and dialog headers (Archivo 700)." },
+      "body": { "displayName": "Body Prose", "purpose": "Clauses, form controls, matrix labels, and reading copy (Public Sans 400–700)." },
+      "label": { "displayName": "Monospace Label", "purpose": "Zone indices, chips, stamps, and technical code listings (Chivo Mono 400–600)." }
+    },
+    "shadows": [
+      { "name": "panel", "value": "0 2px 10px rgb(20 23 28 / 0.09)", "purpose": "Subtle elevation for backing paper sheets." },
+      { "name": "sheet", "value": "0 5px 18px rgb(20 23 28 / 0.11)", "purpose": "Elevated fanned vellum sheet over the grid field." },
+      { "name": "overlay", "value": "0 10px 26px rgb(20 23 28 / 0.15)", "purpose": "Foreground overlapping sheet or native modal dialog over scrim." }
+    ],
+    "motion": [
+      { "name": "ease", "value": "cubic-bezier(0.2, 0.8, 0.2, 1)", "purpose": "Mechanical settle curve for state transitions and dialog reveals." },
+      { "name": "dur-fast", "value": "150ms", "purpose": "Hover, active state, toggle switch, and chip response." },
+      { "name": "dur-med", "value": "240ms", "purpose": "Dialog reveal and panel focus transitions." }
+    ],
+    "breakpoints": [
+      { "name": "mobile-stack", "value": "900px" },
+      { "name": "desktop-min", "value": "1280px" },
+      { "name": "comp-base", "value": "1376px" },
+      { "name": "desktop-wide", "value": "1440px" },
+      { "name": "shell-max", "value": "1600px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Tool Chip (Default)",
+      "kind": "chip",
+      "refersTo": "chip-default",
+      "description": "Filter and action chip with 1px ink rule and 7% caution wash hover.",
+      "html": "<button type=\"button\" class=\"ds-chip\">ALL FRAMES</button>",
+      "css": ".ds-chip { font-family: \"Chivo Mono\", monospace; font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.14em; padding: 6px 12px; border: 1px solid #14171c; color: #14171c; background: #f7f8f5; border-radius: 0px; cursor: pointer; transition: background-color 150ms cubic-bezier(0.2, 0.8, 0.2, 1), border-color 150ms cubic-bezier(0.2, 0.8, 0.2, 1), color 150ms cubic-bezier(0.2, 0.8, 0.2, 1); } .ds-chip:hover { background-color: rgba(161, 80, 12, 0.07); border-color: #a1500c; color: #a1500c; } .ds-chip:focus-visible { outline: 2px solid #a1500c; outline-offset: 2px; }"
+    },
+    {
+      "name": "Tool Chip (Active)",
+      "kind": "chip",
+      "refersTo": "chip-active",
+      "description": "Selected or primary-action filled ink chip.",
+      "html": "<button type=\"button\" class=\"ds-chip-on\">OPEN SCHEDULE A</button>",
+      "css": ".ds-chip-on { font-family: \"Chivo Mono\", monospace; font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.14em; padding: 6px 12px; border: 1px solid #14171c; color: #f7f8f5; background: #14171c; border-radius: 0px; cursor: pointer; } .ds-chip-on:focus-visible { outline: 2px solid #a1500c; outline-offset: 2px; }"
+    },
+    {
+      "name": "Mechanical Toggle Track",
+      "kind": "button",
+      "refersTo": "chip-default",
+      "description": "Architectural rectangular sliding switch for boolean controls.",
+      "html": "<button type=\"button\" class=\"ds-switch\" aria-pressed=\"true\"><span>LIVE TELEMETRY</span><span class=\"ds-switch-track\" aria-hidden=\"true\"><span class=\"ds-switch-knob\"></span></span></button>",
+      "css": ".ds-switch { display: inline-flex; align-items: center; gap: 6px; padding: 4px 6px; border: 1px solid rgba(20, 23, 28, 0.3); background: #f7f8f5; color: #14171c; font-family: \"Chivo Mono\", monospace; font-size: 12px; letter-spacing: 0.14em; cursor: pointer; } .ds-switch:hover { background: rgba(20, 23, 28, 0.07); } .ds-switch:focus-visible { outline: 2px solid #a1500c; outline-offset: 2px; } .ds-switch-track { display: inline-flex; align-items: center; width: 24px; height: 14px; padding: 2px; border: 1px solid currentColor; } .ds-switch-knob { width: 8px; height: 8px; background: currentColor; transform: translateX(10px); transition: transform 150ms cubic-bezier(0.2, 0.8, 0.2, 1); }"
+    },
+    {
+      "name": "Vellum Sheet Card",
+      "kind": "card",
+      "refersTo": "sheet-card",
+      "description": "Framed cotton-paper container with crisp 2px border and optional icon.",
+      "html": "<div class=\"ds-sheet\"><div class=\"ds-sheet-head\"><svg class=\"ds-icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"16\" height=\"16\"/><rect x=\"8\" y=\"8\" width=\"8\" height=\"8\"/><line x1=\"8\" y1=\"16\" x2=\"16\" y2=\"8\"/></svg><span>SPECIFICATION LEDGER</span></div><p class=\"ds-sheet-copy\">Architectural grid discipline unifies dense technical interfaces.</p></div>",
+      "css": ".ds-sheet { border: 2px solid #14171c; padding: 24px; background: rgba(253, 253, 251, 0.95); color: #14171c; box-shadow: 0 5px 18px rgba(20, 23, 28, 0.11); } .ds-sheet-head { display: flex; align-items: center; gap: 8px; font-family: \"Archivo\", sans-serif; font-weight: 700; font-size: 18px; letter-spacing: 0.02em; margin-bottom: 12px; } .ds-icon { width: 24px; height: 24px; stroke: currentColor; stroke-width: 1.5; stroke-linecap: square; stroke-linejoin: miter; fill: none; } .ds-sheet-copy { margin: 0; font-family: \"Public Sans\", sans-serif; font-size: 16px; line-height: 1.5; }"
+    },
+    {
+      "name": "Drafting Field Input",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Square-corner form field with 1.5px stroke and structural focus treatment.",
+      "html": "<input type=\"text\" class=\"ds-input\" value=\"vl-2026-04 // SPEC-01\" aria-label=\"Contract prefix\">",
+      "css": ".ds-input { width: 100%; height: 36px; padding: 0 12px; color: #14171c; background: #f7f8f5; border: 1.5px solid #14171c; border-radius: 0px; font-family: \"Public Sans\", sans-serif; font-size: 16px; transition: background-color 150ms cubic-bezier(0.2, 0.8, 0.2, 1); } .ds-input:hover { background-color: rgba(20, 23, 28, 0.07); } .ds-input:focus-visible { outline: 2px solid #a1500c; outline-offset: 2px; }"
+    },
+    {
+      "name": "Tab Bar Strip",
+      "kind": "nav",
+      "refersTo": "tab-item",
+      "description": "Architectural tablist with 2px solid active underline.",
+      "html": "<div class=\"ds-tabs\" role=\"tablist\"><button type=\"button\" class=\"ds-tab ds-tab-active\" role=\"tab\" aria-selected=\"true\">TRACE LISTING</button><button type=\"button\" class=\"ds-tab\" role=\"tab\" aria-selected=\"false\">CONTROL SPEC</button></div>",
+      "css": ".ds-tabs { display: flex; border-bottom: 1px solid rgba(20, 23, 28, 0.3); background: #f7f8f5; } .ds-tab { background: transparent; border: 0; border-bottom: 2px solid transparent; padding: 12px 24px; font-family: \"Chivo Mono\", monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(20, 23, 28, 0.7); cursor: pointer; } .ds-tab:hover { background: rgba(20, 23, 28, 0.07); color: #14171c; } .ds-tab-active { color: #14171c; font-weight: 600; border-bottom-color: #14171c; } .ds-tab:focus-visible { outline: 2px solid #a1500c; outline-offset: -2px; }"
+    },
+    {
+      "name": "Index Frame Row (Selected)",
+      "kind": "custom",
+      "refersTo": "index-row",
+      "description": "Workbench index row highlighted by cobalt 7% structure wash and full outline.",
+      "html": "<button type=\"button\" class=\"ds-row\" aria-current=\"true\"><span>01</span><span><strong>resolveThemeTokens</strong></span><span>PASS</span></button>",
+      "css": ".ds-row { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; width: 100%; padding: 12px 24px; border: 0; border-bottom: 1px solid rgba(20, 23, 28, 0.12); background: rgba(27, 87, 136, 0.07); outline: 1.5px solid #1b5788; outline-offset: -1.5px; color: #14171c; font-family: \"Public Sans\", sans-serif; font-size: 14px; text-align: left; cursor: pointer; } .ds-row:focus-visible { outline: 2px solid #a1500c; outline-offset: -2px; }"
+    },
+    {
+      "name": "Morphological Matrix Cells",
+      "kind": "custom",
+      "refersTo": "matrix-nominal",
+      "description": "Full-bleed pine nominal and ochre caution state cells inside thin ink dividers.",
+      "html": "<div class=\"ds-matrix\"><span class=\"ds-cell-nom\">NOMINAL</span><span class=\"ds-cell-caut\">REVIEW</span></div>",
+      "css": ".ds-matrix { display: grid; grid-template-columns: 1fr 1fr; border-top: 1.5px solid #14171c; border-bottom: 1.5px solid #14171c; border-right: 1px solid #14171c; } .ds-cell-nom, .ds-cell-caut { display: flex; align-items: center; justify-content: center; padding: 8px 12px; font-family: \"Public Sans\", sans-serif; font-size: 12px; font-weight: 500; letter-spacing: 0.02em; color: #f7f8f5; border-left: 1px solid #14171c; } .ds-cell-nom { background: #1a6d3d; } .ds-cell-caut { background: #a1500c; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Architectural Drafting Vellum",
+    "overview": "Vellum treats software workbenches, decision matrices, guided letters, and editorial pages as sheets on a single drafting table. Light cotton-rag vellum surfaces carry charcoal-steel ink and disciplined rule weights (1px, 1.5px, 2px), leaving zero ambiguity between structural flow, guarded telemetry, and failure states.\n\nRather than repeating generic boxed-card templates or imposing rigid dogmas against motion, iconography, or measured color washes, Vellum protects a quiet paper-dominant field (~90% paper and ink) with pure-CSS survey réseau crosses, bespoke 24px monoline drafting icons, and smooth mechanical transitions.",
+    "keyCharacteristics": [
+      "Tactile bright cotton paper surfaces (#f7f8f5 sheet, #f1f2ee field) paired with deep Prussian-navy utility strips (#0d2636).",
+      "Zero-network, CSP-safe primitives (conic-gradient réseau grids, self-hosted WOFF2 typography, zero inline JS style mutations).",
+      "Dual delivery from one source: modular cascade stylesheets alongside concatenated offline bundles and tokens.json for programmatic SVGs."
+    ],
+    "rules": [
+      {
+        "name": "The Paper-First Dominance Rule",
+        "body": "Keep paper and ink at roughly 90% of viewport area, reserving semantic hues strictly for workflow structure, matrix states, inline blanks, and measured surface washes (7% light, 12–14% dark).",
+        "section": "colors"
+      },
+      {
+        "name": "The Semantic Walk-Sheet Rule",
+        "body": "Components always consume semantic role tokens (--vl-structure, --vl-path, --vl-path-caught, --vl-state-rule, --vl-deep-ink) mapped from staged per-theme prefixes, never hardcoded hex values.",
+        "section": "colors"
+      },
+      {
+        "name": "The Explicit Screen-Only Dark Rule",
+        "body": "Dark polarity applies only inside @media screen via data-vl-scheme=\"dark\", never via OS preference queries, so print and presentation slides always resolve cleanly on light paper.",
+        "section": "colors"
+      },
+      {
+        "name": "The Raised Reading Floor Rule",
+        "body": "Body prose never drops below 16px (1rem), annotations hold at 14px, and monospace micro labels floor at 12px with self-hosted WOFF2 files and zero external font CDNs.",
+        "section": "typography"
+      },
+      {
+        "name": "The Fanned-Sheet Layering Rule",
+        "body": "Reserve sheet shadows strictly for overlapping drafting sheets and foreground dialogs; docked panels inside split layouts communicate hierarchy with crisp 1px–2px ink rules and measured tonal contrast.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do route all colors through semantic theme variables (--vl-paper, --vl-structure, --vl-path, --vl-path-caught) and keep ink contrast >= 4.5:1 (3:1 strokes).",
+      "Do use sharp 0px corners for containers, controls, buttons, and cells, reserving 50% circles only for small status dots and callout nodes.",
+      "Do draw bespoke icons on the 24px square grid with 1.5px strokes, square caps, miter joins, and currentColor.",
+      "Do keep dark scheme styles strictly inside @media screen so printed sheets and embedded exports stay high-contrast on light paper."
+    ],
+    "donts": [
+      "Don't place eyebrows or small uppercase kickers above headings (embed sheet or section numbers directly into headings, header meta cells, or cutaways).",
+      "Don't introduce external font CDN links, inline SVG data:image/svg+xml grid URLs, or inline style mutations inside JS behaviour scripts.",
+      "Don't rely on color alone to convey caution, nominal, or failure status; pair every hue with a structural stroke change, dot glyph, or explicit text stamp.",
+      "Don't draw rounded side-tab left stripes (border-left / inset shadow bars) on rows; use full cell outlines and background washes."
+    ]
+  }
+}

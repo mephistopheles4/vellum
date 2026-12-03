@@ -1,0 +1,102 @@
+/* VELLUM · DARK SCHEME LAYER
+   Screen-only opt-in layer over whichever theme is active. Print stays on paper.
+   Place data-vl-scheme="dark" on the SAME element as data-vl-theme. */
+:root {
+  --vl-dark-paper: #171412;
+  --vl-dark-ground: #100e0d;
+  --vl-dark-surface: rgb(28 24 21 / 0.88);
+  --vl-dark-paper-tech: #131b23;
+  --vl-dark-ink: #ece6df;
+
+  --vl-dark-ink-80: rgb(236 230 223 / 0.80);
+  --vl-dark-ink-70: rgb(236 230 223 / 0.70);
+  --vl-dark-ink-55: rgb(236 230 223 / 0.55);
+  --vl-dark-ink-30: rgb(236 230 223 / 0.28);
+  --vl-dark-ink-12: rgb(236 230 223 / 0.12);
+  --vl-dark-grid: rgb(236 230 223 / 0.045);
+  --vl-dark-grid-minor: rgb(236 230 223 / 0.032);
+  --vl-dark-grid-major: rgb(236 230 223 / 0.075);
+
+  --vl-dark-structure: #6fa9d1;
+  --vl-dark-caution: #d98a3c;
+  --vl-dark-normal: #4fae6d;
+  --vl-dark-failure: #ef6f52;
+  --vl-dark-syntax: #6fa9d1;
+
+  --vl-dark-deep: #25201c;
+  --vl-dark-deep-line: #d4c8be;
+  --vl-dark-deep-ink: #ece6df;
+
+  --vl-dark-wash-neutral: rgb(236 230 223 / 0.12);
+  --vl-dark-wash-structure: rgb(111 169 209 / 0.14);
+  --vl-dark-wash-caution: rgb(217 138 60 / 0.14);
+  --vl-dark-wash-normal: rgb(79 174 109 / 0.14);
+
+  --vl-dark-shadow-panel: 0 2px 8px rgb(0 0 0 / 0.45);
+  --vl-dark-shadow-sheet: 0 4px 16px rgb(0 0 0 / 0.52);
+  --vl-dark-shadow-overlay: 0 8px 28px rgb(0 0 0 / 0.65);
+  --vl-dark-scrim: rgb(16 14 13 / 0.65);
+}
+
+@media screen {
+  [data-vl-scheme="dark"] {
+    --vl-paper: var(--vl-dark-paper);
+    --vl-ground: var(--vl-dark-ground);
+    --vl-surface: var(--vl-dark-surface);
+    --vl-paper-tech: var(--vl-dark-paper-tech);
+    --vl-ink: var(--vl-dark-ink);
+    --vl-ink-80: var(--vl-dark-ink-80);
+    --vl-ink-70: var(--vl-dark-ink-70);
+    --vl-ink-55: var(--vl-dark-ink-55);
+    --vl-ink-30: var(--vl-dark-ink-30);
+    --vl-ink-12: var(--vl-dark-ink-12);
+    --vl-grid: var(--vl-dark-grid);
+    --vl-grid-minor: var(--vl-dark-grid-minor);
+    --vl-grid-major: var(--vl-dark-grid-major);
+
+    --vl-structure: var(--vl-dark-structure);
+    --vl-caution: var(--vl-dark-caution);
+    --vl-normal: var(--vl-dark-normal);
+    --vl-failure: var(--vl-ink);
+    --vl-syntax: var(--vl-dark-syntax);
+    --vl-tech-caution: var(--vl-dark-caution);
+    --vl-tech-normal: var(--vl-dark-normal);
+
+    --vl-path: var(--vl-dark-caution);
+    --vl-path-caught: var(--vl-dark-normal);
+    --vl-tech-path: var(--vl-dark-caution);
+    --vl-tech-path-caught: var(--vl-dark-normal);
+    --vl-state-rule: var(--vl-dark-ink-55);
+
+    --vl-deep: var(--vl-dark-deep);
+    --vl-deep-line: var(--vl-dark-deep-line);
+    --vl-deep-ink: var(--vl-dark-deep-ink);
+
+    --vl-wash-neutral: var(--vl-dark-wash-neutral);
+    --vl-wash-structure: var(--vl-dark-wash-structure);
+    --vl-wash-caution: var(--vl-dark-wash-caution);
+    --vl-wash-normal: var(--vl-dark-wash-normal);
+
+    --vl-shadow-panel: var(--vl-dark-shadow-panel);
+    --vl-shadow-sheet: var(--vl-dark-shadow-sheet);
+    --vl-shadow-overlay: var(--vl-dark-shadow-overlay);
+    --vl-scrim: var(--vl-dark-scrim);
+
+    color-scheme: dark;
+  }
+
+  [data-vl-scheme="dark"][data-vl-theme="site"] {
+    --vl-structure: var(--vl-dark-structure);
+    --vl-failure: var(--vl-dark-failure);
+    --vl-caution: var(--vl-ink);
+    --vl-normal: var(--vl-ink);
+    --vl-tech-caution: var(--vl-ink);
+    --vl-tech-normal: var(--vl-ink);
+    --vl-path: var(--vl-dark-failure);
+    --vl-tech-path: var(--vl-dark-failure);
+    --vl-path-caught: var(--vl-ink);
+    --vl-tech-path-caught: var(--vl-ink);
+    --vl-wash-caution: var(--vl-dark-wash-neutral);
+    --vl-wash-normal: var(--vl-dark-wash-neutral);
+  }
+}

@@ -1,0 +1,436 @@
+/* ============================================================================
+   VELLUM · TOOL CHROME (.vl-tool-*)
+   Shared shell for generated reports, workbenches, matrices, and letters.
+   ============================================================================ */
+
+.vl-tool {
+  min-height: 100vh;
+  padding: var(--vl-s3);
+  background-color: var(--vl-ground);
+  color: var(--vl-ink);
+  font-family: var(--vl-font-prose);
+  font-size: var(--vl-t-body);
+  line-height: 1.5;
+  display: flex;
+}
+
+.vl-tool-sheet {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: var(--vl-rule-bold) solid var(--vl-ink);
+  background-color: var(--vl-surface);
+}
+
+.vl-tool-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--vl-s3);
+  flex-wrap: wrap;
+  padding: var(--vl-s3) var(--vl-s4) var(--vl-s2);
+  border-bottom: var(--vl-rule-hair) solid var(--vl-ink-30);
+}
+
+.vl-tool-head-id {
+  display: flex;
+  align-items: center;
+  gap: var(--vl-s2);
+  min-width: 0;
+}
+
+.vl-tool-head-mark {
+  flex: none;
+  display: block;
+}
+
+.vl-tool-head-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.vl-tool-title {
+  font-family: var(--vl-font-heading);
+  font-size: var(--vl-t-h3);
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.vl-tool-blurb {
+  font-size: var(--vl-t-annot);
+  color: var(--vl-ink-70);
+  margin: 2px 0 0;
+  min-width: 0;
+}
+
+.vl-tool-actions {
+  display: flex;
+  gap: var(--vl-s1);
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.vl-tool-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--vl-s3);
+  flex-wrap: wrap;
+  padding: var(--vl-s2) var(--vl-s4);
+  border-bottom: var(--vl-rule-hair) solid var(--vl-ink-12);
+}
+
+.vl-tool-bar--stack {
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--vl-s2);
+}
+
+.vl-tool-bar--stack > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.vl-tool-detail {
+  min-width: 0;
+  overflow: auto;
+  padding: var(--vl-s3) var(--vl-s4);
+}
+
+.vl-tool-code {
+  margin: 0;
+  min-width: 0;
+  max-width: 100%;
+  padding: var(--vl-s2);
+  background: var(--vl-paper-tech);
+  border: var(--vl-rule-hair) solid var(--vl-ink-30);
+  font-family: var(--vl-font-mono);
+  font-size: var(--vl-t-annot);
+  line-height: 1.65;
+  color: var(--vl-ink-80);
+  overflow-x: auto;
+}
+
+.vl-tool-code b,
+.vl-tool-code strong {
+  font-weight: 600;
+  color: var(--vl-ink);
+}
+
+.vl-tool-code--key {
+  white-space: nowrap;
+  user-select: all;
+  border-style: dashed;
+}
+
+/* INVERTED DEEP BAND UTILITY STRIP ---------------------------------------- */
+.vl-deep-band {
+  --vl-focus: var(--vl-deep-ink);
+  background-color: var(--vl-deep);
+  color: var(--vl-deep-ink);
+  border-color: var(--vl-deep-line);
+}
+
+.vl-deep-band .vl-tool-chip {
+  border-color: var(--vl-deep-line);
+  color: var(--vl-deep-ink);
+  background: transparent;
+}
+
+.vl-deep-band .vl-tool-chip--ghost {
+  border-color: rgb(from var(--vl-deep-line) r g b / 0.55);
+  color: var(--vl-deep-ink);
+}
+
+.vl-deep-band .vl-tool-chip:hover {
+  background-color: rgb(from var(--vl-deep-line) r g b / 0.14);
+  border-color: var(--vl-deep-ink);
+  color: var(--vl-deep-ink);
+}
+
+.vl-deep-band .vl-tool-chip--on {
+  background-color: var(--vl-deep-ink);
+  border-color: var(--vl-deep-ink);
+  color: var(--vl-deep);
+}
+
+.vl-deep-band .vl-tool-chip--on:hover {
+  background-color: var(--vl-deep-line);
+  border-color: var(--vl-deep-line);
+  color: var(--vl-deep);
+}
+
+.vl-deep-band .vl-tool-chip:disabled,
+.vl-deep-band .vl-tool-chip--disabled {
+  border-color: rgb(from var(--vl-deep-line) r g b / 0.30);
+  color: rgb(from var(--vl-deep-ink) r g b / 0.55);
+  background: transparent;
+  cursor: not-allowed;
+}
+
+.vl-deep-band .vl-tool-chip[data-vl-reset][aria-pressed="true"] {
+  background: var(--vl-caution);
+  border-color: var(--vl-deep-ink);
+  color: var(--vl-paper);
+  outline: var(--vl-rule-bold) solid var(--vl-deep-ink);
+  outline-offset: var(--vl-s1);
+}
+
+.vl-deep-band .vl-tool-chip[data-vl-reset][data-vl-reset-state="undo"] {
+  background: var(--vl-deep-ink);
+  border-color: var(--vl-deep-ink);
+  color: var(--vl-deep);
+}
+
+.vl-seg {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--vl-font-mono);
+  font-size: var(--vl-t-micro);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: var(--vl-rule-hair) solid currentColor;
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  cursor: pointer;
+  transition: background-color var(--vl-dur-fast) var(--vl-ease),
+              border-color var(--vl-dur-fast) var(--vl-ease);
+}
+
+.vl-seg-opt {
+  padding: 6px 10px;
+  display: inline-flex;
+  align-items: center;
+  transition: background-color var(--vl-dur-fast) var(--vl-ease),
+              color var(--vl-dur-fast) var(--vl-ease);
+}
+
+.vl-seg-opt[aria-current="true"] {
+  background-color: var(--vl-deep-ink);
+  color: var(--vl-deep);
+  font-weight: 600;
+}
+
+.vl-deep-band .vl-seg {
+  border-color: var(--vl-deep-line);
+  color: var(--vl-deep-ink);
+}
+
+.vl-deep-band .vl-seg:hover {
+  background-color: rgb(from var(--vl-deep-line) r g b / 0.14);
+}
+
+.vl-switch-track {
+  display: inline-flex;
+  align-items: center;
+  width: 24px;
+  height: 14px;
+  padding: 2px;
+  border: 1px solid currentColor;
+  background: transparent;
+  flex: none;
+  box-sizing: border-box;
+}
+
+.vl-switch-knob {
+  display: block;
+  width: 8px;
+  height: 8px;
+  background: currentColor;
+  transition: transform var(--vl-dur-fast) var(--vl-ease),
+              opacity var(--vl-dur-fast) var(--vl-ease);
+}
+
+[aria-pressed="true"] .vl-switch-knob {
+  transform: translateX(10px);
+}
+
+[aria-pressed="false"] .vl-switch-knob {
+  transform: translateX(0);
+  opacity: 0.55;
+}
+
+/* CHIPS & BUTTONS --------------------------------------------------------- */
+.vl-tool-chip {
+  font-family: var(--vl-font-mono);
+  font-size: var(--vl-t-micro);
+  text-transform: uppercase;
+  letter-spacing: var(--vl-track-label);
+  font-weight: 500;
+  padding: 6px var(--vl-s2);
+  border: var(--vl-rule-hair) solid var(--vl-ink);
+  color: var(--vl-ink);
+  background: transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color var(--vl-dur-fast) var(--vl-ease),
+              color var(--vl-dur-fast) var(--vl-ease),
+              border-color var(--vl-dur-fast) var(--vl-ease);
+}
+
+.vl-tool-chip:hover {
+  background-color: var(--vl-wash-caution);
+  border-color: var(--vl-caution);
+  color: var(--vl-caution);
+}
+
+.vl-tool-chip--on {
+  background-color: var(--vl-ink);
+  color: var(--vl-paper);
+  border-color: var(--vl-ink);
+}
+
+.vl-tool-chip--on:hover {
+  background-color: var(--vl-ink);
+  color: var(--vl-paper);
+  border-color: var(--vl-ink);
+}
+
+.vl-tool-chip--ghost {
+  border-color: var(--vl-ink-30);
+  color: var(--vl-ink-80);
+}
+
+.vl-tool-chip:disabled,
+.vl-tool-chip--disabled {
+  border-color: var(--vl-ink-12);
+  color: var(--vl-ink-70);
+  cursor: not-allowed;
+}
+
+.vl-tool-chip:disabled:hover,
+.vl-tool-chip--disabled:hover {
+  background: transparent;
+  color: var(--vl-ink-70);
+  border-color: var(--vl-ink-12);
+}
+
+.vl-tool-chip--scheme {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px;
+}
+
+.vl-tool-chip--scheme svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+}
+
+.vl-tool-chip--scheme[aria-pressed="true"] .vl-scheme-moon,
+.vl-tool-chip--scheme:not([aria-pressed="true"]) .vl-scheme-sun {
+  display: none;
+}
+
+.vl-tool-chip[data-vl-reset][aria-pressed="true"] {
+  background: var(--vl-caution);
+  border-color: var(--vl-caution);
+  color: var(--vl-paper);
+  outline: var(--vl-rule-bold) solid var(--vl-caution);
+  outline-offset: var(--vl-s1);
+}
+
+.vl-tool-chip[data-vl-reset][data-vl-reset-state="undo"] {
+  background: var(--vl-ink);
+  border-color: var(--vl-ink);
+  color: var(--vl-paper);
+}
+
+.vl-tool-stamp {
+  font-family: var(--vl-font-mono);
+  font-size: var(--vl-t-micro);
+  text-transform: uppercase;
+  letter-spacing: var(--vl-track-label);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.vl-tool-stamp--caution { color: var(--vl-caution); }
+.vl-tool-stamp--normal { color: var(--vl-normal); }
+.vl-tool-stamp--failure { color: var(--vl-failure); }
+
+/* DENSE WORKBENCH & INDEX ROWS -------------------------------------------- */
+.vl-tool-split {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 360px) minmax(0, 1fr);
+  min-height: 0;
+}
+
+.vl-tool-index-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: var(--vl-s2);
+  align-items: center;
+  width: 100%;
+  text-align: left;
+  padding: var(--vl-s2) var(--vl-s3);
+  border: 0;
+  border-bottom: var(--vl-rule-hair) solid var(--vl-ink-12);
+  background: transparent;
+  color: inherit;
+  font-size: var(--vl-t-annot);
+  cursor: pointer;
+  transition: background-color var(--vl-dur-fast) var(--vl-ease);
+}
+
+.vl-tool-index-row > * { min-width: 0; }
+.vl-tool-index-row[hidden] { display: none; }
+.vl-tool-index-row:hover { background: var(--vl-wash-neutral); }
+.vl-tool-index-row--caution {
+  background: var(--vl-wash-caution);
+}
+.vl-tool-index-row--normal {
+  background: var(--vl-wash-normal);
+}
+.vl-tool-index-row--failure {
+  background: var(--vl-wash-neutral);
+}
+.vl-tool-index-row[aria-current="true"] {
+  background: var(--vl-wash-structure);
+  outline: var(--vl-rule-thin) solid var(--vl-structure);
+  outline-offset: -1.5px;
+}
+
+/* TECHNICAL PLANE & CODE LISTINGS ----------------------------------------- */
+.vl-code,
+.vl-tool-tech {
+  --vl-caution: var(--vl-tech-caution);
+  --vl-normal: var(--vl-tech-normal);
+  --vl-path: var(--vl-tech-path);
+  --vl-path-caught: var(--vl-tech-path-caught);
+  background-color: var(--vl-paper-tech);
+}
+
+.vl-code {
+  font-family: var(--vl-font-mono);
+  font-size: var(--vl-t-micro);
+  line-height: 1.8;
+  border: var(--vl-rule-hair) solid var(--vl-ink-30);
+  padding: var(--vl-s2) 0;
+}
+
+.vl-code-kw { color: var(--vl-syntax); font-weight: 600; }
+.vl-code-name { color: var(--vl-ink); }
+.vl-code-lit { color: var(--vl-ink-80); }
+.vl-code-note { color: var(--vl-ink-70); }
+.vl-code-site { color: var(--vl-ink); font-weight: 600; border-bottom: var(--vl-rule-hair) dotted var(--vl-ink-30); }
+.vl-code-site--path { color: var(--vl-path); border-bottom: var(--vl-rule-hair) solid var(--vl-path); }
+.vl-code-site--caught { color: var(--vl-path-caught); border-bottom: var(--vl-rule-hair) solid var(--vl-path-caught); }
+
+/* MATRIX CELLS ------------------------------------------------------------ */
+.vl-matrix-cell--normal {
+  background-color: var(--vl-normal);
+  color: var(--vl-paper);
+}
+.vl-matrix-cell--caution {
+  background-color: var(--vl-caution);
+  color: var(--vl-paper);
+}

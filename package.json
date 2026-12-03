@@ -1,0 +1,12 @@
+{
+  "name": "vellum-design-system",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Engineering drawing and architectural drafting design system.",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "contrast": "node scripts/contrast.mjs",
+    "check": "node scripts/build.mjs && node scripts/contrast.mjs"
+  }
+}

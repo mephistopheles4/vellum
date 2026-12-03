@@ -1,0 +1,48 @@
+/* VELLUM · CORE TOKENS
+   Theme-agnostic geometry, spacing scale & semantic spacing roles, raised
+   desktop type scale, motion grammar, and grid pitch. */
+:root {
+  /* Line weights — object outlines bold, dimensions thin, grid hair. */
+  --vl-rule-hair: 1px;
+  --vl-rule-thin: 1.5px;
+  --vl-rule-bold: 2px;
+
+  /* Space scale — quarters, halves, and multiples of the 24px pitch. */
+  --vl-s1: 6px;
+  --vl-s2: 12px;
+  --vl-s3: 24px;
+  --vl-s4: 36px;
+  --vl-s5: 48px;
+  --vl-s6: 72px;
+  --vl-s7: 96px;
+
+  /* Semantic spacing roles */
+  --vl-space-section: var(--vl-s3);
+  --vl-space-row: var(--vl-s2);
+  --vl-space-item: var(--vl-s1);
+
+  --vl-control-h: var(--vl-s4);
+
+  /* Raised desktop reading & drafting scale */
+  --vl-t-micro: 0.75rem;   /* 12px */
+  --vl-t-annot: 0.875rem;  /* 14px */
+  --vl-t-body: 1rem;       /* 16px */
+  --vl-t-lead: 1.1875rem;  /* 19px */
+  --vl-t-h3: 1.5rem;       /* 24px */
+  --vl-t-h2: 2rem;         /* 32px */
+  --vl-t-h1: 2.75rem;      /* 44px */
+  --vl-t-display: 4.0625rem; /* 65px */
+
+  --vl-track-label: 0.14em;
+  --vl-track-title: 0.10em;
+  --vl-track-display: 0.02em;
+
+  --vl-grid-major-every: 5;
+
+  --vl-radius: 0px;
+  --vl-radius-dot: 50%;
+
+  --vl-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --vl-dur-fast: 150ms;
+  --vl-dur-med: 240ms;
+}

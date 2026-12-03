@@ -1,0 +1,96 @@
+/* VELLUM · SHEET THEME (Default)
+   Warm cotton drafting vellum, charcoal-steel ink, blueprint cobalt structure,
+   signal ochre caution, and nominal pine. Failure is structural weight here.
+   Staged under --vl-sheet-* before mapping to --vl-*. */
+:root {
+  --vl-sheet-paper: #f7f8f5;
+  --vl-sheet-ground: #f1f2ee;
+  --vl-sheet-surface: rgb(253 253 251 / 0.95);
+  --vl-sheet-paper-tech: #eaf0f6;
+  --vl-sheet-ink: #14171c;
+
+  --vl-sheet-ink-80: rgb(20 23 28 / 0.80);
+  --vl-sheet-ink-70: rgb(20 23 28 / 0.70);
+  --vl-sheet-ink-55: rgb(20 23 28 / 0.55);
+  --vl-sheet-ink-30: rgb(20 23 28 / 0.30);
+  --vl-sheet-ink-12: rgb(20 23 28 / 0.12);
+  --vl-sheet-grid: rgb(20 23 28 / 0.05);
+  --vl-sheet-grid-minor: rgb(20 23 28 / 0.035);
+  --vl-sheet-grid-major: rgb(20 23 28 / 0.085);
+
+  --vl-sheet-structure: #1b5788;
+  --vl-sheet-caution: #a1500c;
+  --vl-sheet-normal: #1a6d3d;
+  --vl-sheet-syntax: #1b5788;
+  --vl-sheet-tech-caution: #9a4a09;
+  --vl-sheet-tech-normal: #166336;
+
+  --vl-sheet-deep: #0d2636;
+  --vl-sheet-deep-line: #9fc0d6;
+  --vl-sheet-deep-ink: #d8e8ee;
+
+  --vl-sheet-wash-neutral: rgb(20 23 28 / 0.07);
+  --vl-sheet-wash-structure: rgb(27 87 136 / 0.07);
+  --vl-sheet-wash-caution: rgb(161 80 12 / 0.07);
+  --vl-sheet-wash-normal: rgb(26 109 61 / 0.07);
+
+  --vl-sheet-shadow-panel: 0 2px 10px rgb(20 23 28 / 0.09);
+  --vl-sheet-shadow-sheet: 0 5px 18px rgb(20 23 28 / 0.11);
+  --vl-sheet-shadow-overlay: 0 10px 26px rgb(20 23 28 / 0.15);
+  --vl-sheet-scrim: rgb(20 23 28 / 0.36);
+}
+
+:root,
+[data-vl-theme="sheet"] {
+  --vl-paper: var(--vl-sheet-paper);
+  --vl-ground: var(--vl-sheet-ground);
+  --vl-surface: var(--vl-sheet-surface);
+  --vl-paper-tech: var(--vl-sheet-paper-tech);
+  --vl-ink: var(--vl-sheet-ink);
+  --vl-ink-80: var(--vl-sheet-ink-80);
+  --vl-ink-70: var(--vl-sheet-ink-70);
+  --vl-ink-55: var(--vl-sheet-ink-55);
+  --vl-ink-30: var(--vl-sheet-ink-30);
+  --vl-ink-12: var(--vl-sheet-ink-12);
+  --vl-grid: var(--vl-sheet-grid);
+  --vl-grid-minor: var(--vl-sheet-grid-minor);
+  --vl-grid-major: var(--vl-sheet-grid-major);
+
+  --vl-structure: var(--vl-sheet-structure);
+  --vl-caution: var(--vl-sheet-caution);
+  --vl-normal: var(--vl-sheet-normal);
+  --vl-failure: var(--vl-ink);
+  --vl-syntax: var(--vl-sheet-syntax);
+  --vl-tech-caution: var(--vl-sheet-tech-caution);
+  --vl-tech-normal: var(--vl-sheet-tech-normal);
+
+  /* Semantic walk-sheet roles */
+  --vl-path: var(--vl-sheet-caution);
+  --vl-path-caught: var(--vl-sheet-normal);
+  --vl-tech-path: var(--vl-sheet-tech-caution);
+  --vl-tech-path-caught: var(--vl-sheet-tech-normal);
+  --vl-state-rule: var(--vl-sheet-ink-55);
+
+  --vl-deep: var(--vl-sheet-deep);
+  --vl-deep-line: var(--vl-sheet-deep-line);
+  --vl-deep-ink: var(--vl-sheet-deep-ink);
+
+  --vl-wash-neutral: var(--vl-sheet-wash-neutral);
+  --vl-wash-structure: var(--vl-sheet-wash-structure);
+  --vl-wash-caution: var(--vl-sheet-wash-caution);
+  --vl-wash-normal: var(--vl-sheet-wash-normal);
+
+  --vl-shadow-panel: var(--vl-sheet-shadow-panel);
+  --vl-shadow-sheet: var(--vl-sheet-shadow-sheet);
+  --vl-shadow-overlay: var(--vl-sheet-shadow-overlay);
+  --vl-scrim: var(--vl-sheet-scrim);
+
+  --vl-font-display: "Archivo Black", "Archivo", system-ui, sans-serif;
+  --vl-font-heading: "Archivo", system-ui, sans-serif;
+  --vl-font-prose: "Public Sans", system-ui, sans-serif;
+  --vl-font-mono: "Chivo Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  --vl-grid-size: 24px;
+  --vl-measure: 68ch;
+  --vl-focus: var(--vl-caution);
+}
