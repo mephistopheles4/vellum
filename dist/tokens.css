@@ -73,6 +73,10 @@
   --vl-sheet-grid-minor: rgb(20 23 28 / 0.035);
   --vl-sheet-grid-major: rgb(20 23 28 / 0.085);
 
+  --vl-sheet-frame: #14171c;
+  --vl-sheet-divider: #14171c;
+  --vl-sheet-on-structure: #d8e8ee;
+
   --vl-sheet-structure: #1b5788;
   --vl-sheet-caution: #a1500c;
   --vl-sheet-normal: #1a6d3d;
@@ -110,6 +114,10 @@
   --vl-grid: var(--vl-sheet-grid);
   --vl-grid-minor: var(--vl-sheet-grid-minor);
   --vl-grid-major: var(--vl-sheet-grid-major);
+
+  --vl-frame: var(--vl-sheet-frame);
+  --vl-divider: var(--vl-sheet-divider);
+  --vl-on-structure: var(--vl-sheet-on-structure);
 
   --vl-structure: var(--vl-sheet-structure);
   --vl-caution: var(--vl-sheet-caution);
@@ -170,6 +178,10 @@
   --vl-site-grid-minor: rgb(19 32 42 / 0.035);
   --vl-site-grid-major: rgb(19 32 42 / 0.085);
 
+  --vl-site-frame: #13202a;
+  --vl-site-divider: #13202a;
+  --vl-site-on-structure: #d8e8ee;
+
   --vl-site-structure: #1b5788;
   --vl-site-failure: #c42d14;
   --vl-site-syntax: #1b5788;
@@ -203,6 +215,10 @@
   --vl-grid: var(--vl-site-grid);
   --vl-grid-minor: var(--vl-site-grid-minor);
   --vl-grid-major: var(--vl-site-grid-major);
+
+  --vl-frame: var(--vl-site-frame);
+  --vl-divider: var(--vl-site-divider);
+  --vl-on-structure: var(--vl-site-on-structure);
 
   --vl-structure: var(--vl-site-structure);
   --vl-failure: var(--vl-site-failure);
@@ -244,43 +260,49 @@
 
 /* --- source: themes/dark.css --- */
 /* VELLUM · DARK SCHEME LAYER
+   Blueprint: navy sheets on a deeper board, pale blue lines. Surfaces and washes
+   are solid, so a role is the same colour wherever it is used.
    Screen-only opt-in layer over whichever theme is active. Print stays on paper.
    Place data-vl-scheme="dark" on the SAME element as data-vl-theme. */
 :root {
-  --vl-dark-paper: #171412;
-  --vl-dark-ground: #100e0d;
-  --vl-dark-surface: rgb(28 24 21 / 0.88);
-  --vl-dark-paper-tech: #131b23;
-  --vl-dark-ink: #ece6df;
+  --vl-dark-paper: #0c2a49;
+  --vl-dark-ground: #051326;
+  --vl-dark-surface: #14375a;
+  --vl-dark-paper-tech: #091b33;
+  --vl-dark-ink: #dfecf4;
 
-  --vl-dark-ink-80: rgb(236 230 223 / 0.80);
-  --vl-dark-ink-70: rgb(236 230 223 / 0.70);
-  --vl-dark-ink-55: rgb(236 230 223 / 0.55);
-  --vl-dark-ink-30: rgb(236 230 223 / 0.28);
-  --vl-dark-ink-12: rgb(236 230 223 / 0.12);
-  --vl-dark-grid: rgb(236 230 223 / 0.045);
-  --vl-dark-grid-minor: rgb(236 230 223 / 0.032);
-  --vl-dark-grid-major: rgb(236 230 223 / 0.075);
+  --vl-dark-ink-80: rgb(223 236 244 / 0.80);
+  --vl-dark-ink-70: rgb(223 236 244 / 0.70);
+  --vl-dark-ink-55: rgb(223 236 244 / 0.55);
+  --vl-dark-ink-30: rgb(223 236 244 / 0.28);
+  --vl-dark-ink-12: rgb(223 236 244 / 0.12);
+  --vl-dark-grid: rgb(223 236 244 / 0.045);
+  --vl-dark-grid-minor: rgb(223 236 244 / 0.032);
+  --vl-dark-grid-major: rgb(223 236 244 / 0.075);
 
-  --vl-dark-structure: #6fa9d1;
-  --vl-dark-caution: #d98a3c;
-  --vl-dark-normal: #4fae6d;
-  --vl-dark-failure: #ef6f52;
-  --vl-dark-syntax: #6fa9d1;
+  --vl-dark-frame: #7da7c9;
+  --vl-dark-divider: #3f6488;
+  --vl-dark-on-structure: #0c2a49;
 
-  --vl-dark-deep: #25201c;
-  --vl-dark-deep-line: #d4c8be;
-  --vl-dark-deep-ink: #ece6df;
+  --vl-dark-structure: #8cc9f2;
+  --vl-dark-caution: #ebbb74;
+  --vl-dark-normal: #8ad7b6;
+  --vl-dark-failure: #f9afa0;
+  --vl-dark-syntax: #8cc9f2;
 
-  --vl-dark-wash-neutral: rgb(236 230 223 / 0.12);
-  --vl-dark-wash-structure: rgb(111 169 209 / 0.14);
-  --vl-dark-wash-caution: rgb(217 138 60 / 0.14);
-  --vl-dark-wash-normal: rgb(79 174 109 / 0.14);
+  --vl-dark-deep: #144174;
+  --vl-dark-deep-line: #96bddb;
+  --vl-dark-deep-ink: #dfecf4;
+
+  --vl-dark-wash-neutral: #27486a;
+  --vl-dark-wash-structure: #144a7f;
+  --vl-dark-wash-caution: #4b3f2c;
+  --vl-dark-wash-normal: #204c45;
 
   --vl-dark-shadow-panel: 0 2px 8px rgb(0 0 0 / 0.45);
   --vl-dark-shadow-sheet: 0 4px 16px rgb(0 0 0 / 0.52);
   --vl-dark-shadow-overlay: 0 8px 28px rgb(0 0 0 / 0.65);
-  --vl-dark-scrim: rgb(16 14 13 / 0.65);
+  --vl-dark-scrim: rgb(4 12 19 / 0.70);
 }
 
 @media screen {
@@ -298,6 +320,10 @@
     --vl-grid: var(--vl-dark-grid);
     --vl-grid-minor: var(--vl-dark-grid-minor);
     --vl-grid-major: var(--vl-dark-grid-major);
+
+    --vl-frame: var(--vl-dark-frame);
+    --vl-divider: var(--vl-dark-divider);
+    --vl-on-structure: var(--vl-dark-on-structure);
 
     --vl-structure: var(--vl-dark-structure);
     --vl-caution: var(--vl-dark-caution);
@@ -331,6 +357,7 @@
   }
 
   [data-vl-scheme="dark"][data-vl-theme="site"] {
+    --vl-focus: var(--vl-dark-ink);
     --vl-structure: var(--vl-dark-structure);
     --vl-failure: var(--vl-dark-failure);
     --vl-caution: var(--vl-ink);

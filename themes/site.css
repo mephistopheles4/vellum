@@ -17,6 +17,10 @@
   --vl-site-grid-minor: rgb(19 32 42 / 0.035);
   --vl-site-grid-major: rgb(19 32 42 / 0.085);
 
+  --vl-site-frame: #13202a;
+  --vl-site-divider: #13202a;
+  --vl-site-on-structure: #d8e8ee;
+
   --vl-site-structure: #1b5788;
   --vl-site-failure: #c42d14;
   --vl-site-syntax: #1b5788;
@@ -50,6 +54,10 @@
   --vl-grid: var(--vl-site-grid);
   --vl-grid-minor: var(--vl-site-grid-minor);
   --vl-grid-major: var(--vl-site-grid-major);
+
+  --vl-frame: var(--vl-site-frame);
+  --vl-divider: var(--vl-site-divider);
+  --vl-on-structure: var(--vl-site-on-structure);
 
   --vl-structure: var(--vl-site-structure);
   --vl-failure: var(--vl-site-failure);

@@ -17,12 +17,16 @@ colors:
   site-paper: "#f2f5f7"
   site-ground: "#e5ebef"
   site-ink: "#13202a"
-  dark-paper: "#171412"
-  dark-ground: "#100e0d"
-  dark-ink: "#ece6df"
-  dark-structure: "#6fa9d1"
-  dark-caution: "#d98a3c"
-  dark-normal: "#4fae6d"
+  dark-paper: "#0c2a49"
+  dark-ground: "#051326"
+  dark-surface: "#14375a"
+  dark-ink: "#dfecf4"
+  dark-frame: "#7da7c9"
+  dark-divider: "#3f6488"
+  dark-structure: "#8cc9f2"
+  dark-caution: "#ebbb74"
+  dark-normal: "#8ad7b6"
+  dark-failure: "#f9afa0"
 typography:
   display:
     fontFamily: "Archivo Black, Archivo, system-ui, sans-serif"
@@ -134,17 +138,17 @@ Rather than repeating generic boxed-card templates or imposing rigid dogmas agai
 
 ## Colors
 
-Roughly 90% of every view rests on matte cotton paper and high-contrast charcoal ink, holding saturated accents for semantic structure, guarded paths, and nominal pass states. Every ink, surface wash (7% light, 12–14% dark), and technical code plane passes programmatic WCAG AA verification (`>= 4.5:1` for text, `>= 3:1` for strokes).
+Roughly 90% of every view rests on matte cotton paper and high-contrast charcoal ink, holding saturated accents for semantic structure, guarded paths, and nominal pass states. `scripts/contrast.mjs` holds text and status inks at `>= 4.5:1` and strokes at `>= 3:1`: on paper in the light themes, and on every surface and wash in dark. It also fails when a theme file and `tokens.json` disagree.
 
 ### Primary
-- **Structure Cobalt** (`#1b5788`): Orthogonal workflow wires, arrowheads, active trace selection borders, and body links on light cotton paper (`7.12:1` on paper). Shifts to ice blue (`#6fa9d1`) in dark scheme.
+- **Structure Cobalt** (`#1b5788`): Orthogonal workflow wires, arrowheads, active trace selection borders, and body links on light cotton paper (`7.12:1` on paper). Shifts to ice blue (`#8cc9f2`) in dark scheme.
 
 ### Secondary
 - **Prussian Deep** (`#0d2636`): Inverted utility header strips and deep blueprint narrative bands, paired with **Blueprint Ice** (`#d8e8ee`, `12.39:1`) text and **Blueprint Line** (`#9fc0d6`, `8.15:1`) borders.
 
 ### Tertiary
-- **Nominal Pine** (`#1a6d3d`): Nominal status cells, pass stamps, and caught execution paths (`5.97:1` on cotton paper; `#4fae6d` in dark scheme).
-- **Signal Ochre** (`#a1500c`): Caution pills, inline editable contract blanks, active focus rings in `sheet` theme, and live walk-sheet paths (`5.37:1` on cotton paper; `#d98a3c` in dark scheme).
+- **Nominal Pine** (`#1a6d3d`): Nominal status cells, pass stamps, and caught execution paths (`5.97:1` on cotton paper; `#8ad7b6` in dark scheme).
+- **Signal Ochre** (`#a1500c`): Caution pills, inline editable contract blanks, active focus rings in `sheet` theme, and live walk-sheet paths (`5.37:1` on cotton paper; `#ebbb74` in dark scheme).
 - **Failure Redline** (`#c42d14`): Error states and revision paths in `site` theme; in `sheet` theme failure escalates through bold `2px` **Charcoal Ink** strokes (`16.85:1`).
 
 ### Neutral
@@ -153,12 +157,36 @@ Roughly 90% of every view rests on matte cotton paper and high-contrast charcoal
 - **Sheet Surface** (`rgba(253, 253, 251, 0.95)`): Crisp elevated vellum sheet surface with soft ambient shadows.
 - **Technical Film** (`#eaf0f6`): Cool blueprint paper tint reserved for annotated code listings and walk-sheet traces.
 - **Charcoal Ink** (`#14171c`): Primary body copy, titles, and sharp `2px` architectural sheet borders (`16.85:1` on cotton paper).
-- **Site & Dark Staged Polarities**: Cool slate-paper (`#f2f5f7` / `#e5ebef`, ink `#13202a`) under `data-vl-theme="site"`, and warm charcoal drafting board (`#171412` / `#100e0d`, ink `#ece6df`) under `@media screen` dark scheme.
+- **Site & Dark Staged Polarities**: Cool slate-paper (`#f2f5f7` / `#e5ebef`, ink `#13202a`) under `data-vl-theme="site"`, and Blueprint (`#0c2a49` / `#051326`, ink `#dfecf4`) under `@media screen` dark scheme.
+
+### Blueprint, the Dark Scheme
+Blueprint-blue sheets on a near-black navy board, drawn in pale blue line. Depth comes from four solid steps, and each state wash is lighter than all of them, so a hovered or selected row shows on any sheet.
+
+| Role | Value | Used for |
+| --- | --- | --- |
+| Ground | `#051326` | the board behind the sheets |
+| Technical plane | `#091b33` | code listings, set into the sheet |
+| Paper | `#0c2a49` | sheets, tables, inputs |
+| Surface | `#14375a` | raised sheets, heads and docked panels |
+| Frame | `#7da7c9` | the edge of a sheet, and control outlines |
+| Divider | `#3f6488` | lines inside a sheet: panels, table rows, margin ticks |
+| Washes | `#27486a` neutral, `#144a7f` structure, `#4b3f2c` caution, `#204c45` normal | row and cell states |
+| Deep band | `#144174` | utility strips and narrative bands |
+
+Lines come in three volumes: ink marks what is chosen, the frame marks where a sheet or control ends, and the divider only separates. Margin numbers drop to 70% ink and survey crosses to 20%, so they are found when looked for and not read first.
+
+Status cells are tinted, not filled, because a solid pastel would be the loudest thing on the sheet. Caution also takes an outline, as the one to act on. Under `site`, a normal cell goes plain, so the two differ without colour.
+
+Status hues lift to `#ebbb74` caution, `#8ad7b6` normal and `#f9afa0` failure. `site` still shows only failure in colour, and `sheet` still shows failure as ink and weight.
 
 ### Named Rules
-**The Paper-First Dominance Rule.** Keep paper and ink at roughly 90% of viewport area, reserving semantic hues strictly for workflow structure, matrix states, inline blanks, and measured surface washes (`7%` light, `12–14%` dark).
+**The Paper-First Dominance Rule.** Keep paper and ink at roughly 90% of viewport area, reserving semantic hues strictly for workflow structure, matrix states, inline blanks, and measured surface washes (`7%` film in light, solid tints in dark).
 
-**The Semantic Walk-Sheet Rule.** Components always consume semantic role tokens (`--vl-structure`, `--vl-path`, `--vl-path-caught`, `--vl-state-rule`, `--vl-deep-ink`) mapped from staged per-theme prefixes, never hardcoded hex values.
+**The Solid Dark Surface Rule.** In dark, every surface and wash is one opaque colour. A see-through wash changes with whatever sits behind it, so its contrast cannot be known.
+
+**The Frame Rule.** Outlines that hold content use `--vl-frame`, and lines inside a sheet use `--vl-divider`. Both are ink in the light themes. In dark the frame is softer than the text, and the divider softer than the frame. Marks that say hovered, selected or filled stay `--vl-ink`.
+
+**The Semantic Walk-Sheet Rule.** Components always consume semantic role tokens (`--vl-frame`, `--vl-structure`, `--vl-path`, `--vl-path-caught`, `--vl-state-rule`, `--vl-deep-ink`) mapped from staged per-theme prefixes, never hardcoded hex values.
 
 **The Explicit Screen-Only Dark Rule.** Dark polarity applies only inside `@media screen` via `data-vl-scheme="dark"`, never via OS preference queries, so print and presentation slides always resolve cleanly on light paper.
 
@@ -213,10 +241,10 @@ Every interactive primitive is keyboard-accessible, avoids inline JS style mutat
 - **Two-Step Reset & Mechanical Toggle:** Reset buttons escalate from bordered chip -> caution `CONFIRM RESET?` state -> `UNDO RESET`; boolean tracks pair an uppercase label with a rectangular `24x14px` sliding track and `8x8px` square knob.
 
 ### Chips
-- **Style:** Unified `30px` height (`0 12px` padding; `30x30px` square with `16px` stroke icon for the header scheme toggle) with `1px` solid Charcoal Ink border over transparent cotton paper, shifting on hover to Signal Ochre ink/border with 7% caution wash, and solid Charcoal Ink fill when active (`ALL FRAMES` / `CAUGHT`).
+- **Style:** Unified `30px` height (`0 12px` padding; `30x30px` square with `16px` stroke icon for the header scheme toggle) with `1px` solid `--vl-frame` border over transparent cotton paper, shifting on hover to Signal Ochre ink/border with 7% caution wash (in dark, to ink on the neutral wash, so a safe control never looks like a warning), and solid Charcoal Ink fill when active (`ALL FRAMES` / `CAUGHT`).
 
 ### Cards / Containers & Dialogs
-- **Style:** Square `0px` corners with bold `2px` outer ink borders (`.vl-sheet`, `.plate-band`), `36px` internal padding on full sheets, or fanned rotated backing layers over the drafting field.
+- **Style:** Square `0px` corners with bold `2px` outer `--vl-frame` borders (`.vl-sheet`, `.plate-band`), `36px` internal padding on full sheets, or fanned rotated backing layers over the drafting field.
 - **Dialogs:** Native `<dialog>` elements fade in cleanly (`150ms` via `@starting-style`), pairing subtle `1px` (`--vl-ink-30`) sheet framing and fanned backing layers with titleblock metadata grids and backdrop click-to-close.
 
 ### Inputs, Checkboxes & Fields
@@ -226,10 +254,11 @@ Every interactive primitive is keyboard-accessible, avoids inline JS style mutat
 
 ### Tabs & Split Panes
 - **Style:** Horizontal tabs with `1px` baseline and `2px` solid Charcoal Ink active indicator (`12px 24px` padding), supporting `ArrowLeft`/`ArrowRight`/`Home`/`End` keyboard focus movement and neutral wash hover.
-- **Index Rows:** `1px` bottom divider grid rows displaying pass/Caution/violation state stamps, shifting to cobalt 7% structure wash with inset outline (`1.5px solid #1b5788`) on selection.
+- **Index Rows:** `1px` bottom divider grid rows displaying pass/Caution/violation state stamps, shifting to cobalt 7% structure wash with inset outline (`1.5px solid #1b5788`) on selection. Hover takes the neutral wash; at rest a violation row takes no wash, only a bold `2px` rule along its top and bottom in the failure colour. The two differ by shape even where failure is ink, and a full box always means focus or selection.
+- **Matrix Cells:** Filled cells show keyboard focus as a paper ring inside the fill, because the focus hue is also a fill hue. In dark the cells are tinted and the ring is ink.
 
 ### Signature Components
-- **Architectural Zone Border:** Continuous full-span `1.5px` frame lines and `1–5` / `A–C` numbered/lettered perimeter tick margins uniting the top, bottom, left, and right edges of full sheets.
+- **Architectural Zone Border:** Continuous full-span `1.5px` `--vl-divider` lines and `1–5` / `A–C` numbered/lettered perimeter tick margins uniting the top, bottom, left, and right edges of full sheets.
 - **Survey-Plate Réseau Field:** Pure-CSS `conic-gradient` crosshairs on `24px`/`16px` pitch (`--vl-grid` / `--vl-grid--deep`) compatible with `img-src 'none'` policies.
 - **Technical Code Plane & Morphological Matrix:** Cool blueprint tint (`#eaf0f6`) code listings paired with full-fill Pine/Ochre (`NOMINAL`/`REVIEW`) coupled-decision matrix tables.
 

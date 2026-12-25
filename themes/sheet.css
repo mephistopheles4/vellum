@@ -18,6 +18,10 @@
   --vl-sheet-grid-minor: rgb(20 23 28 / 0.035);
   --vl-sheet-grid-major: rgb(20 23 28 / 0.085);
 
+  --vl-sheet-frame: #14171c;
+  --vl-sheet-divider: #14171c;
+  --vl-sheet-on-structure: #d8e8ee;
+
   --vl-sheet-structure: #1b5788;
   --vl-sheet-caution: #a1500c;
   --vl-sheet-normal: #1a6d3d;
@@ -55,6 +59,10 @@
   --vl-grid: var(--vl-sheet-grid);
   --vl-grid-minor: var(--vl-sheet-grid-minor);
   --vl-grid-major: var(--vl-sheet-grid-major);
+
+  --vl-frame: var(--vl-sheet-frame);
+  --vl-divider: var(--vl-sheet-divider);
+  --vl-on-structure: var(--vl-sheet-on-structure);
 
   --vl-structure: var(--vl-sheet-structure);
   --vl-caution: var(--vl-sheet-caution);

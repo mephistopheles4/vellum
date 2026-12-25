@@ -155,7 +155,7 @@ function renderHero() {
     `<rect x="${DB_X + 148}" y="${F.y + 16}" width="114" height="24" fill="none" stroke="${DEEP_LINE}" stroke-width="1"/>`,
     `<text x="${DB_X + 205}" y="${F.y + 32}" font-family="${F_MONO}" font-size="11" font-weight="500" letter-spacing="1.2" fill="${DEEP_INK}" text-anchor="middle">INK #14171C</text>`,
     `<rect x="${DB_X + 272}" y="${F.y + 16}" width="116" height="24" fill="none" stroke="${DEEP_LINE}" stroke-width="1"/>`,
-    `<text x="${DB_X + 330}" y="${F.y + 32}" font-family="${F_MONO}" font-size="11" font-weight="500" letter-spacing="1.2" fill="${DEEP_INK}" text-anchor="middle">AA · 51/51</text>`,
+    `<text x="${DB_X + 330}" y="${F.y + 32}" font-family="${F_MONO}" font-size="11" font-weight="500" letter-spacing="1.2" fill="${DEEP_INK}" text-anchor="middle">WCAG AA</text>`,
     `<text x="${DB_X + 20}" y="${F.y + 63}" font-family="${F_MONO}" font-size="10.2" letter-spacing="0.8" fill="${DEEP_LINE}">ARCHIVO BLACK · ARCHIVO · PUBLIC SANS · CHIVO MONO</text>`,
   );
 
