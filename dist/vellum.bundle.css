@@ -74,6 +74,7 @@
   --vl-sheet-grid-major: rgb(20 23 28 / 0.085);
 
   --vl-sheet-frame: #14171c;
+  --vl-sheet-divider: #14171c;
   --vl-sheet-on-structure: #d8e8ee;
 
   --vl-sheet-structure: #1b5788;
@@ -115,6 +116,7 @@
   --vl-grid-major: var(--vl-sheet-grid-major);
 
   --vl-frame: var(--vl-sheet-frame);
+  --vl-divider: var(--vl-sheet-divider);
   --vl-on-structure: var(--vl-sheet-on-structure);
 
   --vl-structure: var(--vl-sheet-structure);
@@ -177,6 +179,7 @@
   --vl-site-grid-major: rgb(19 32 42 / 0.085);
 
   --vl-site-frame: #13202a;
+  --vl-site-divider: #13202a;
   --vl-site-on-structure: #d8e8ee;
 
   --vl-site-structure: #1b5788;
@@ -214,6 +217,7 @@
   --vl-grid-major: var(--vl-site-grid-major);
 
   --vl-frame: var(--vl-site-frame);
+  --vl-divider: var(--vl-site-divider);
   --vl-on-structure: var(--vl-site-on-structure);
 
   --vl-structure: var(--vl-site-structure);
@@ -261,38 +265,39 @@
    Screen-only opt-in layer over whichever theme is active. Print stays on paper.
    Place data-vl-scheme="dark" on the SAME element as data-vl-theme. */
 :root {
-  --vl-dark-paper: #102838;
-  --vl-dark-ground: #091824;
-  --vl-dark-surface: #163246;
-  --vl-dark-paper-tech: #0a2032;
-  --vl-dark-ink: #dce8ec;
+  --vl-dark-paper: #0c2a49;
+  --vl-dark-ground: #051326;
+  --vl-dark-surface: #14375a;
+  --vl-dark-paper-tech: #091b33;
+  --vl-dark-ink: #dfecf4;
 
-  --vl-dark-ink-80: rgb(220 232 236 / 0.80);
-  --vl-dark-ink-70: rgb(220 232 236 / 0.70);
-  --vl-dark-ink-55: rgb(220 232 236 / 0.55);
-  --vl-dark-ink-30: rgb(220 232 236 / 0.28);
-  --vl-dark-ink-12: rgb(220 232 236 / 0.12);
-  --vl-dark-grid: rgb(220 232 236 / 0.045);
-  --vl-dark-grid-minor: rgb(220 232 236 / 0.032);
-  --vl-dark-grid-major: rgb(220 232 236 / 0.075);
+  --vl-dark-ink-80: rgb(223 236 244 / 0.80);
+  --vl-dark-ink-70: rgb(223 236 244 / 0.70);
+  --vl-dark-ink-55: rgb(223 236 244 / 0.55);
+  --vl-dark-ink-30: rgb(223 236 244 / 0.28);
+  --vl-dark-ink-12: rgb(223 236 244 / 0.12);
+  --vl-dark-grid: rgb(223 236 244 / 0.045);
+  --vl-dark-grid-minor: rgb(223 236 244 / 0.032);
+  --vl-dark-grid-major: rgb(223 236 244 / 0.075);
 
-  --vl-dark-frame: #86a5b7;
-  --vl-dark-on-structure: #102838;
+  --vl-dark-frame: #7da7c9;
+  --vl-dark-divider: #3f6488;
+  --vl-dark-on-structure: #0c2a49;
 
-  --vl-dark-structure: #8ec5e8;
-  --vl-dark-caution: #ecae66;
-  --vl-dark-normal: #86d09e;
-  --vl-dark-failure: #f8a28d;
-  --vl-dark-syntax: #8ec5e8;
+  --vl-dark-structure: #8cc9f2;
+  --vl-dark-caution: #ebbb74;
+  --vl-dark-normal: #8ad7b6;
+  --vl-dark-failure: #f9afa0;
+  --vl-dark-syntax: #8cc9f2;
 
-  --vl-dark-deep: #123a5a;
-  --vl-dark-deep-line: #9fc0d6;
-  --vl-dark-deep-ink: #dce8ec;
+  --vl-dark-deep: #144174;
+  --vl-dark-deep-line: #96bddb;
+  --vl-dark-deep-ink: #dfecf4;
 
-  --vl-dark-wash-neutral: #223f51;
-  --vl-dark-wash-structure: #1b4868;
-  --vl-dark-wash-caution: #453a28;
-  --vl-dark-wash-normal: #1c4a3f;
+  --vl-dark-wash-neutral: #27486a;
+  --vl-dark-wash-structure: #144a7f;
+  --vl-dark-wash-caution: #4b3f2c;
+  --vl-dark-wash-normal: #204c45;
 
   --vl-dark-shadow-panel: 0 2px 8px rgb(0 0 0 / 0.45);
   --vl-dark-shadow-sheet: 0 4px 16px rgb(0 0 0 / 0.52);
@@ -317,6 +322,7 @@
     --vl-grid-major: var(--vl-dark-grid-major);
 
     --vl-frame: var(--vl-dark-frame);
+    --vl-divider: var(--vl-dark-divider);
     --vl-on-structure: var(--vl-dark-on-structure);
 
     --vl-structure: var(--vl-dark-structure);
@@ -539,10 +545,10 @@
   position: relative;
 }
 
-.vl-zones-edge--top { grid-area: top; border-left: var(--vl-rule-thin) solid var(--vl-frame); border-right: var(--vl-rule-thin) solid var(--vl-frame); }
-.vl-zones-edge--bottom { grid-area: bottom; border-left: var(--vl-rule-thin) solid var(--vl-frame); border-right: var(--vl-rule-thin) solid var(--vl-frame); }
-.vl-zones-edge--left { grid-area: left; flex-direction: column; border-top: var(--vl-rule-thin) solid var(--vl-frame); border-bottom: var(--vl-rule-thin) solid var(--vl-frame); }
-.vl-zones-edge--right { grid-area: right; flex-direction: column; border-top: var(--vl-rule-thin) solid var(--vl-frame); border-bottom: var(--vl-rule-thin) solid var(--vl-frame); }
+.vl-zones-edge--top { grid-area: top; border-left: var(--vl-rule-thin) solid var(--vl-divider); border-right: var(--vl-rule-thin) solid var(--vl-divider); }
+.vl-zones-edge--bottom { grid-area: bottom; border-left: var(--vl-rule-thin) solid var(--vl-divider); border-right: var(--vl-rule-thin) solid var(--vl-divider); }
+.vl-zones-edge--left { grid-area: left; flex-direction: column; border-top: var(--vl-rule-thin) solid var(--vl-divider); border-bottom: var(--vl-rule-thin) solid var(--vl-divider); }
+.vl-zones-edge--right { grid-area: right; flex-direction: column; border-top: var(--vl-rule-thin) solid var(--vl-divider); border-bottom: var(--vl-rule-thin) solid var(--vl-divider); }
 
 .vl-zones-edge--top li + li::before,
 .vl-zones-edge--bottom li + li::before {
@@ -551,7 +557,7 @@
   left: 0;
   width: var(--vl-rule-thin);
   height: 100%;
-  background: var(--vl-frame);
+  background: var(--vl-divider);
 }
 .vl-zones-edge--top li + li::before { top: 0; }
 .vl-zones-edge--bottom li + li::before { bottom: 0; }
@@ -563,7 +569,7 @@
   top: 0;
   height: var(--vl-rule-thin);
   width: 100%;
-  background: var(--vl-frame);
+  background: var(--vl-divider);
 }
 .vl-zones-edge--left li + li::before { left: 0; }
 .vl-zones-edge--right li + li::before { right: 0; }
@@ -573,7 +579,7 @@
   position: relative;
   min-width: 0;
   min-height: 0;
-  border: var(--vl-rule-thin) solid var(--vl-frame);
+  border: var(--vl-rule-thin) solid var(--vl-divider);
 }
 
 .vl-zones-cite {
@@ -1730,9 +1736,9 @@
 .vl-tool-index-row--normal {
   background: var(--vl-wash-normal);
 }
-/* A bold outline, not a wash: the neutral wash means hover. */
+/* Two bold rules, not a wash (that means hover) or a full box (that means focus). */
 .vl-tool-index-row--failure {
-  box-shadow: inset 0 0 0 var(--vl-rule-bold) var(--vl-failure);
+  box-shadow: inset 0 var(--vl-rule-bold) 0 var(--vl-failure), inset 0 calc(-1 * var(--vl-rule-bold)) 0 var(--vl-failure);
 }
 .vl-tool-index-row[aria-current="true"] {
   background: var(--vl-wash-structure);
@@ -1774,7 +1780,9 @@
   --vl-focus: var(--vl-paper);
 }
 .vl-matrix-cell--normal:focus-visible,
-.vl-matrix-cell--caution:focus-visible {
+.vl-matrix-cell--caution:focus-visible,
+.vl-matrix-cell--normal :focus-visible,
+.vl-matrix-cell--caution :focus-visible {
   outline-offset: -4px;
 }
 .vl-matrix-cell--normal {
@@ -1788,6 +1796,35 @@
 
 /* DARK CONTROL OUTLINES & SELECTED-ROW FOCUS ------------------------------ */
 @media screen {
+  /* Margin references and survey crosses are found when looked for, not read first. */
+  [data-vl-scheme="dark"] .vl-zones .vl-zones-edge {
+    color: var(--vl-ink-70);
+  }
+  [data-vl-scheme="dark"] .vl-grid:not(.vl-grid--deep) {
+    --vl-reseau-color: rgb(from var(--vl-ink) r g b / 0.2);
+  }
+  /* Solid pastel fills would be the loudest thing on a navy sheet, so status
+     cells are tinted. Caution also takes an outline: it is the one to act on. */
+  [data-vl-scheme="dark"] :is(.vl-matrix-cell--normal, .vl-matrix-cell--caution) {
+    --vl-focus: var(--vl-ink);
+  }
+  [data-vl-scheme="dark"] .vl-matrix-cell--normal {
+    background-color: var(--vl-wash-normal);
+    color: var(--vl-normal);
+  }
+  [data-vl-scheme="dark"] .vl-matrix-cell--caution {
+    background-color: var(--vl-wash-caution);
+    color: var(--vl-caution);
+    box-shadow: inset 0 0 0 var(--vl-rule-hair) var(--vl-caution);
+  }
+  /* site shows only failure in colour, so normal goes plain. */
+  [data-vl-scheme="dark"][data-vl-theme="site"] .vl-matrix-cell--normal {
+    background-color: transparent;
+    color: var(--vl-ink-70);
+  }
+  [data-vl-scheme="dark"][data-vl-theme="site"] .vl-matrix-cell--caution {
+    box-shadow: inset 0 0 0 var(--vl-rule-hair) var(--vl-frame);
+  }
   [data-vl-scheme="dark"] :is(.vl-seg, .vl-switch-track) {
     border-color: var(--vl-frame);
   }

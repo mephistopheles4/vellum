@@ -50,8 +50,8 @@
         <span class="vl-seg-opt" data-vl-opt="dark">DARK</span>
       </span>
     </button>
-    <button type="button" class="r-toggle-washes" data-vl-wash-toggle="" aria-pressed="true" aria-label="Toggle 7% surface washes">
-      <span class="toggle-box toggle-box--outline" data-vl-wash-label>WASHES: 7%</span>
+    <button type="button" class="r-toggle-washes" data-vl-wash-toggle="" aria-pressed="true" aria-label="Toggle surface washes">
+      <span class="toggle-box toggle-box--outline" data-vl-wash-label>WASHES: ON</span>
     </button>
 
     <div class="r-drafting-field vl-grid" aria-hidden="true"></div>
@@ -246,7 +246,7 @@
   05    const ratios = <span class="vl-code-site vl-code-site--caught">assertWcagAA(tokens.themes[theme], 4.5)</span>;
 <span class="vl-code-lit">  06    return { theme, ratios, cspSafe: true };</span>
   07  }</code></pre>
-            <p class="vl-callout">Technical code planes invert warm paper to cool drafting film (<code>--vl-paper-tech</code>) while remapping <code>--vl-path</code> and <code>--vl-path-caught</code> so ochre traces stay legible at 5.45:1.</p>
+            <p class="vl-callout">Technical code planes shift paper to cool drafting film (<code>--vl-paper-tech</code>) while remapping <code>--vl-path</code> and <code>--vl-path-caught</code> so traces stay legible on it.</p>
           </div>
 
           <div id="panel-controls" role="tabpanel" aria-labelledby="tab-controls" class="plate-tabpanel" hidden="">
@@ -289,14 +289,15 @@
                   </tr>
                 </thead>
                 <tbody class="vl-num">
-                  <tr><td>--vl-paper</td><td>#f7f8f5</td><td>#f2f5f7</td><td>#102838</td></tr>
-                  <tr><td>--vl-ground</td><td>#f1f2ee</td><td>#e5ebef</td><td>#091824</td></tr>
-                  <tr><td>--vl-paper-tech</td><td>#eaf0f6</td><td>#e4ecf3</td><td>#0a2032</td></tr>
-                  <tr><td>--vl-frame</td><td>#14171c</td><td>#13202a</td><td>#86a5b7</td></tr>
-                  <tr><td>--vl-structure</td><td>#1b5788</td><td>#1b5788</td><td>#8ec5e8</td></tr>
-                  <tr><td>--vl-path</td><td>#a1500c</td><td>#c42d14</td><td>#ecae66</td></tr>
-                  <tr><td>--vl-path-caught</td><td>#1a6d3d</td><td>#13202a</td><td>#86d09e</td></tr>
-                  <tr><td>--vl-wash-structure</td><td>7% cobalt</td><td>7% cobalt</td><td>#1b4868</td></tr>
+                  <tr><td>--vl-paper</td><td>#f7f8f5</td><td>#f2f5f7</td><td>#0c2a49</td></tr>
+                  <tr><td>--vl-ground</td><td>#f1f2ee</td><td>#e5ebef</td><td>#051326</td></tr>
+                  <tr><td>--vl-paper-tech</td><td>#eaf0f6</td><td>#e4ecf3</td><td>#091b33</td></tr>
+                  <tr><td>--vl-frame</td><td>#14171c</td><td>#13202a</td><td>#7da7c9</td></tr>
+                  <tr><td>--vl-divider</td><td>#14171c</td><td>#13202a</td><td>#3f6488</td></tr>
+                  <tr><td>--vl-structure</td><td>#1b5788</td><td>#1b5788</td><td>#8cc9f2</td></tr>
+                  <tr><td>--vl-path</td><td>#a1500c</td><td>#c42d14</td><td>#ebbb74</td></tr>
+                  <tr><td>--vl-path-caught</td><td>#1a6d3d</td><td>#13202a</td><td>#8ad7b6</td></tr>
+                  <tr><td>--vl-wash-structure</td><td>7% cobalt</td><td>7% cobalt</td><td>#144a7f</td></tr>
                 </tbody>
               </table>
             </div>

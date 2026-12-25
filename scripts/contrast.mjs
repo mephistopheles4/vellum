@@ -2,7 +2,7 @@
 // Two gates over the palettes, both read from the roles the stylesheets resolve to:
 //   1. tokens.json and the theme stylesheets hold the same values.
 //   2. Text, status colours and lines stay readable, and in dark every wash
-//      shows and frames stay quieter than text.
+//      shows and the lines stay in order: divider, frame, text.
 //
 //   node scripts/contrast.mjs [root]
 import { readFileSync } from 'node:fs';
@@ -171,6 +171,10 @@ for (const [name, theme, dark] of [
     }
     if (contrast(color('frame'), paper) >= contrast(over(color('ink-70'), paper), paper)) {
       mismatches.push(`${name}: --vl-frame must be quieter than --vl-ink-70`);
+    }
+    for (const surface of ['paper', 'surface']) on('divider', surface, 1.5);
+    if (contrast(color('divider'), paper) >= contrast(color('frame'), paper)) {
+      mismatches.push(`${name}: --vl-divider must be quieter than --vl-frame`);
     }
   } else {
     for (const fg of TEXT) on(fg, 'paper', 4.5);

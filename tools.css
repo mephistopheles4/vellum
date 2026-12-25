@@ -395,9 +395,9 @@
 .vl-tool-index-row--normal {
   background: var(--vl-wash-normal);
 }
-/* A bold outline, not a wash: the neutral wash means hover. */
+/* Two bold rules, not a wash (that means hover) or a full box (that means focus). */
 .vl-tool-index-row--failure {
-  box-shadow: inset 0 0 0 var(--vl-rule-bold) var(--vl-failure);
+  box-shadow: inset 0 var(--vl-rule-bold) 0 var(--vl-failure), inset 0 calc(-1 * var(--vl-rule-bold)) 0 var(--vl-failure);
 }
 .vl-tool-index-row[aria-current="true"] {
   background: var(--vl-wash-structure);
@@ -439,7 +439,9 @@
   --vl-focus: var(--vl-paper);
 }
 .vl-matrix-cell--normal:focus-visible,
-.vl-matrix-cell--caution:focus-visible {
+.vl-matrix-cell--caution:focus-visible,
+.vl-matrix-cell--normal :focus-visible,
+.vl-matrix-cell--caution :focus-visible {
   outline-offset: -4px;
 }
 .vl-matrix-cell--normal {
@@ -453,6 +455,35 @@
 
 /* DARK CONTROL OUTLINES & SELECTED-ROW FOCUS ------------------------------ */
 @media screen {
+  /* Margin references and survey crosses are found when looked for, not read first. */
+  [data-vl-scheme="dark"] .vl-zones .vl-zones-edge {
+    color: var(--vl-ink-70);
+  }
+  [data-vl-scheme="dark"] .vl-grid:not(.vl-grid--deep) {
+    --vl-reseau-color: rgb(from var(--vl-ink) r g b / 0.2);
+  }
+  /* Solid pastel fills would be the loudest thing on a navy sheet, so status
+     cells are tinted. Caution also takes an outline: it is the one to act on. */
+  [data-vl-scheme="dark"] :is(.vl-matrix-cell--normal, .vl-matrix-cell--caution) {
+    --vl-focus: var(--vl-ink);
+  }
+  [data-vl-scheme="dark"] .vl-matrix-cell--normal {
+    background-color: var(--vl-wash-normal);
+    color: var(--vl-normal);
+  }
+  [data-vl-scheme="dark"] .vl-matrix-cell--caution {
+    background-color: var(--vl-wash-caution);
+    color: var(--vl-caution);
+    box-shadow: inset 0 0 0 var(--vl-rule-hair) var(--vl-caution);
+  }
+  /* site shows only failure in colour, so normal goes plain. */
+  [data-vl-scheme="dark"][data-vl-theme="site"] .vl-matrix-cell--normal {
+    background-color: transparent;
+    color: var(--vl-ink-70);
+  }
+  [data-vl-scheme="dark"][data-vl-theme="site"] .vl-matrix-cell--caution {
+    box-shadow: inset 0 0 0 var(--vl-rule-hair) var(--vl-frame);
+  }
   [data-vl-scheme="dark"] :is(.vl-seg, .vl-switch-track) {
     border-color: var(--vl-frame);
   }

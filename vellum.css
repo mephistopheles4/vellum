@@ -170,10 +170,10 @@
   position: relative;
 }
 
-.vl-zones-edge--top { grid-area: top; border-left: var(--vl-rule-thin) solid var(--vl-frame); border-right: var(--vl-rule-thin) solid var(--vl-frame); }
-.vl-zones-edge--bottom { grid-area: bottom; border-left: var(--vl-rule-thin) solid var(--vl-frame); border-right: var(--vl-rule-thin) solid var(--vl-frame); }
-.vl-zones-edge--left { grid-area: left; flex-direction: column; border-top: var(--vl-rule-thin) solid var(--vl-frame); border-bottom: var(--vl-rule-thin) solid var(--vl-frame); }
-.vl-zones-edge--right { grid-area: right; flex-direction: column; border-top: var(--vl-rule-thin) solid var(--vl-frame); border-bottom: var(--vl-rule-thin) solid var(--vl-frame); }
+.vl-zones-edge--top { grid-area: top; border-left: var(--vl-rule-thin) solid var(--vl-divider); border-right: var(--vl-rule-thin) solid var(--vl-divider); }
+.vl-zones-edge--bottom { grid-area: bottom; border-left: var(--vl-rule-thin) solid var(--vl-divider); border-right: var(--vl-rule-thin) solid var(--vl-divider); }
+.vl-zones-edge--left { grid-area: left; flex-direction: column; border-top: var(--vl-rule-thin) solid var(--vl-divider); border-bottom: var(--vl-rule-thin) solid var(--vl-divider); }
+.vl-zones-edge--right { grid-area: right; flex-direction: column; border-top: var(--vl-rule-thin) solid var(--vl-divider); border-bottom: var(--vl-rule-thin) solid var(--vl-divider); }
 
 .vl-zones-edge--top li + li::before,
 .vl-zones-edge--bottom li + li::before {
@@ -182,7 +182,7 @@
   left: 0;
   width: var(--vl-rule-thin);
   height: 100%;
-  background: var(--vl-frame);
+  background: var(--vl-divider);
 }
 .vl-zones-edge--top li + li::before { top: 0; }
 .vl-zones-edge--bottom li + li::before { bottom: 0; }
@@ -194,7 +194,7 @@
   top: 0;
   height: var(--vl-rule-thin);
   width: 100%;
-  background: var(--vl-frame);
+  background: var(--vl-divider);
 }
 .vl-zones-edge--left li + li::before { left: 0; }
 .vl-zones-edge--right li + li::before { right: 0; }
@@ -204,7 +204,7 @@
   position: relative;
   min-width: 0;
   min-height: 0;
-  border: var(--vl-rule-thin) solid var(--vl-frame);
+  border: var(--vl-rule-thin) solid var(--vl-divider);
 }
 
 .vl-zones-cite {

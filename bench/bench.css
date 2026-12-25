@@ -42,7 +42,7 @@ body.vl-paper {
   left: 0;
   right: 0;
   height: var(--vl-rule-thin);
-  background-color: var(--vl-frame);
+  background-color: var(--vl-divider);
 }
 
 .bench-outer-frame::before { top: var(--r-zone-left-y); }
@@ -63,7 +63,7 @@ body.vl-paper {
   top: 0;
   bottom: 0;
   width: var(--vl-rule-thin);
-  background-color: var(--vl-frame);
+  background-color: var(--vl-divider);
 }
 
 .bench-inner-frame::before { left: var(--r-zone-top-x); }
@@ -90,7 +90,7 @@ body.vl-paper {
 .r-masthead-left {
   display: flex;
   align-items: center;
-  border-bottom: var(--vl-rule-thin) solid var(--vl-frame);
+  border-bottom: var(--vl-rule-thin) solid var(--vl-divider);
   background-color: var(--vl-paper);
   z-index: 4;
 }
@@ -115,7 +115,7 @@ body.vl-paper {
   top: 4.9%;
   width: 1.5px;
   height: 8.6%;
-  background-color: var(--vl-frame);
+  background-color: var(--vl-divider);
   z-index: 5;
 }
 
@@ -151,8 +151,8 @@ body.vl-paper {
 
 /* Inverted Prussian-navy utility strip */
 .r-utility-strip {
-  border-left: var(--vl-rule-thin) solid var(--vl-frame);
-  border-bottom: var(--vl-rule-thin) solid var(--vl-frame);
+  border-left: var(--vl-rule-thin) solid var(--vl-divider);
+  border-bottom: var(--vl-rule-thin) solid var(--vl-divider);
   z-index: 4;
 }
 
@@ -273,6 +273,13 @@ body.vl-paper {
 }
 
 @media screen {
+  [data-vl-scheme="dark"] .comp-frame .vl-zones-edge {
+    color: var(--vl-ink-70);
+  }
+  /* The headline sits on the crosses here. */
+  [data-vl-scheme="dark"] .deep-specimen {
+    --vl-reseau-color: rgb(from var(--vl-deep-line) r g b / 0.16);
+  }
   [data-vl-scheme="dark"] :is(.toggle-box--scheme, .toggle-box--outline) {
     border-color: var(--vl-deep-line);
   }
@@ -378,6 +385,9 @@ body.vl-paper {
   margin: 0;
   z-index: 4;
 }
+/* Ends with the rule under it. */
+.r-scriptorium-sub { left: 42.15%; }
+.r-contract-sub { left: 46.85%; }
 
 /* Scriptorium workflow nodes — inset 2px border matches comp pixelBox crop */
 .wf-node-btn {
@@ -537,14 +547,14 @@ body.vl-paper {
 
 .sig-line {
   width: 100%;
-  border-top: var(--vl-rule-hair) solid var(--vl-frame);
+  border-top: var(--vl-rule-hair) solid var(--vl-divider);
   padding-top: 5px;
 }
 
 /* Right Specification Ledger */
 .r-ledger-matrix-panel {
-  border-left: var(--vl-rule-thin) solid var(--vl-frame);
-  border-bottom: var(--vl-rule-thin) solid var(--vl-frame);
+  border-left: var(--vl-rule-thin) solid var(--vl-divider);
+  border-bottom: var(--vl-rule-thin) solid var(--vl-divider);
   background-color: var(--vl-paper);
   z-index: 4;
 }
@@ -598,17 +608,17 @@ body.vl-paper {
   width: 100%;
   height: 100%;
   border-collapse: collapse;
-  border-top: 1.5px solid var(--vl-frame);
-  border-bottom: 1.5px solid var(--vl-frame);
+  border-top: 1.5px solid var(--vl-divider);
+  border-bottom: 1.5px solid var(--vl-divider);
   border-left: 0;
-  border-right: 1px solid var(--vl-frame);
+  border-right: 1px solid var(--vl-divider);
   table-layout: fixed;
 }
 
 .r-matrix-table th,
 .r-matrix-table td {
   border: 0;
-  border-bottom: 1px solid var(--vl-frame);
+  border-bottom: 1px solid var(--vl-divider);
   padding: 0;
   vertical-align: middle;
 }
@@ -619,7 +629,7 @@ body.vl-paper {
 }
 
 .r-matrix-table td {
-  border-left: 1px solid var(--vl-frame);
+  border-left: 1px solid var(--vl-divider);
 }
 
 .matrix-row-key {
@@ -661,7 +671,7 @@ body.vl-paper {
 
 /* Site Case Study Panel */
 .r-site-case-panel {
-  border-left: var(--vl-rule-thin) solid var(--vl-frame);
+  border-left: var(--vl-rule-thin) solid var(--vl-divider);
   background-color: var(--vl-paper);
   z-index: 4;
 }
@@ -717,6 +727,8 @@ body.vl-paper {
   color: var(--vl-ink);
 }
 
+.r-site-body-1 { top: 71.5%; }
+
 .r-site-body-1,
 .r-site-body-2 {
   padding: 0.363cqw 0.291cqw 0 0.291cqw;
@@ -749,6 +761,10 @@ body.vl-paper {
   background-color: var(--vl-paper);
 }
 
+.plate-band .vl-tabs {
+  flex-wrap: wrap;
+}
+
 .plate-head {
   display: flex;
   justify-content: space-between;
@@ -756,7 +772,7 @@ body.vl-paper {
   gap: var(--vl-space-row);
   flex-wrap: wrap;
   padding: var(--vl-s2) var(--vl-s3);
-  border-bottom: var(--vl-rule-thin) solid var(--vl-frame);
+  border-bottom: var(--vl-rule-thin) solid var(--vl-divider);
   background-color: var(--vl-surface);
 }
 
@@ -891,7 +907,7 @@ body.vl-paper {
 }
 
 .plate-ledger-table th {
-  border-bottom: var(--vl-rule-thin) solid var(--vl-frame);
+  border-bottom: var(--vl-rule-thin) solid var(--vl-divider);
   color: var(--vl-ink-70);
   letter-spacing: var(--vl-track-label);
 }
@@ -910,7 +926,7 @@ body.vl-paper {
 }
 
 .plate-col + .plate-col {
-  border-left: var(--vl-rule-thin) solid var(--vl-frame);
+  border-left: var(--vl-rule-thin) solid var(--vl-divider);
 }
 
 .plate-subhead {
@@ -1063,7 +1079,7 @@ body.vl-paper {
   align-items: center;
   gap: var(--vl-s2);
   padding: var(--vl-s3);
-  border-bottom: var(--vl-rule-thin) solid var(--vl-frame);
+  border-bottom: var(--vl-rule-thin) solid var(--vl-divider);
 }
 
 .dialog-body {
@@ -1115,7 +1131,7 @@ body.vl-paper {
   .r-zone-top {
     order: 1;
     height: 28px;
-    border-bottom: var(--vl-rule-thin) solid var(--vl-frame);
+    border-bottom: var(--vl-rule-thin) solid var(--vl-divider);
   }
   .r-zone-top .vl-zones-edge {
     font-size: 12px;
@@ -1135,7 +1151,7 @@ body.vl-paper {
     order: 4;
     font-size: 12px;
     padding: 2px 16px 12px;
-    border-bottom: var(--vl-rule-thin) solid var(--vl-frame);
+    border-bottom: var(--vl-rule-thin) solid var(--vl-divider);
   }
 
   .r-toggle-theme,
@@ -1166,7 +1182,7 @@ body.vl-paper {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
     padding: 0 16px 18px;
-    border-bottom: var(--vl-rule-thin) solid var(--vl-frame);
+    border-bottom: var(--vl-rule-thin) solid var(--vl-divider);
   }
   .wf-node-btn {
     min-height: 76px;
@@ -1192,7 +1208,7 @@ body.vl-paper {
   .r-matrix-table {
     order: 22;
     padding: 0 16px 18px;
-    border-bottom: var(--vl-rule-thin) solid var(--vl-frame);
+    border-bottom: var(--vl-rule-thin) solid var(--vl-divider);
   }
   .r-matrix-table table { height: auto; }
   .matrix-row-key { font-size: 12px; padding: 8px 6px 8px 3px !important; }

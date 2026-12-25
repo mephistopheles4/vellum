@@ -74,6 +74,7 @@
   --vl-sheet-grid-major: rgb(20 23 28 / 0.085);
 
   --vl-sheet-frame: #14171c;
+  --vl-sheet-divider: #14171c;
   --vl-sheet-on-structure: #d8e8ee;
 
   --vl-sheet-structure: #1b5788;
@@ -115,6 +116,7 @@
   --vl-grid-major: var(--vl-sheet-grid-major);
 
   --vl-frame: var(--vl-sheet-frame);
+  --vl-divider: var(--vl-sheet-divider);
   --vl-on-structure: var(--vl-sheet-on-structure);
 
   --vl-structure: var(--vl-sheet-structure);
@@ -177,6 +179,7 @@
   --vl-site-grid-major: rgb(19 32 42 / 0.085);
 
   --vl-site-frame: #13202a;
+  --vl-site-divider: #13202a;
   --vl-site-on-structure: #d8e8ee;
 
   --vl-site-structure: #1b5788;
@@ -214,6 +217,7 @@
   --vl-grid-major: var(--vl-site-grid-major);
 
   --vl-frame: var(--vl-site-frame);
+  --vl-divider: var(--vl-site-divider);
   --vl-on-structure: var(--vl-site-on-structure);
 
   --vl-structure: var(--vl-site-structure);
@@ -261,38 +265,39 @@
    Screen-only opt-in layer over whichever theme is active. Print stays on paper.
    Place data-vl-scheme="dark" on the SAME element as data-vl-theme. */
 :root {
-  --vl-dark-paper: #102838;
-  --vl-dark-ground: #091824;
-  --vl-dark-surface: #163246;
-  --vl-dark-paper-tech: #0a2032;
-  --vl-dark-ink: #dce8ec;
+  --vl-dark-paper: #0c2a49;
+  --vl-dark-ground: #051326;
+  --vl-dark-surface: #14375a;
+  --vl-dark-paper-tech: #091b33;
+  --vl-dark-ink: #dfecf4;
 
-  --vl-dark-ink-80: rgb(220 232 236 / 0.80);
-  --vl-dark-ink-70: rgb(220 232 236 / 0.70);
-  --vl-dark-ink-55: rgb(220 232 236 / 0.55);
-  --vl-dark-ink-30: rgb(220 232 236 / 0.28);
-  --vl-dark-ink-12: rgb(220 232 236 / 0.12);
-  --vl-dark-grid: rgb(220 232 236 / 0.045);
-  --vl-dark-grid-minor: rgb(220 232 236 / 0.032);
-  --vl-dark-grid-major: rgb(220 232 236 / 0.075);
+  --vl-dark-ink-80: rgb(223 236 244 / 0.80);
+  --vl-dark-ink-70: rgb(223 236 244 / 0.70);
+  --vl-dark-ink-55: rgb(223 236 244 / 0.55);
+  --vl-dark-ink-30: rgb(223 236 244 / 0.28);
+  --vl-dark-ink-12: rgb(223 236 244 / 0.12);
+  --vl-dark-grid: rgb(223 236 244 / 0.045);
+  --vl-dark-grid-minor: rgb(223 236 244 / 0.032);
+  --vl-dark-grid-major: rgb(223 236 244 / 0.075);
 
-  --vl-dark-frame: #86a5b7;
-  --vl-dark-on-structure: #102838;
+  --vl-dark-frame: #7da7c9;
+  --vl-dark-divider: #3f6488;
+  --vl-dark-on-structure: #0c2a49;
 
-  --vl-dark-structure: #8ec5e8;
-  --vl-dark-caution: #ecae66;
-  --vl-dark-normal: #86d09e;
-  --vl-dark-failure: #f8a28d;
-  --vl-dark-syntax: #8ec5e8;
+  --vl-dark-structure: #8cc9f2;
+  --vl-dark-caution: #ebbb74;
+  --vl-dark-normal: #8ad7b6;
+  --vl-dark-failure: #f9afa0;
+  --vl-dark-syntax: #8cc9f2;
 
-  --vl-dark-deep: #123a5a;
-  --vl-dark-deep-line: #9fc0d6;
-  --vl-dark-deep-ink: #dce8ec;
+  --vl-dark-deep: #144174;
+  --vl-dark-deep-line: #96bddb;
+  --vl-dark-deep-ink: #dfecf4;
 
-  --vl-dark-wash-neutral: #223f51;
-  --vl-dark-wash-structure: #1b4868;
-  --vl-dark-wash-caution: #453a28;
-  --vl-dark-wash-normal: #1c4a3f;
+  --vl-dark-wash-neutral: #27486a;
+  --vl-dark-wash-structure: #144a7f;
+  --vl-dark-wash-caution: #4b3f2c;
+  --vl-dark-wash-normal: #204c45;
 
   --vl-dark-shadow-panel: 0 2px 8px rgb(0 0 0 / 0.45);
   --vl-dark-shadow-sheet: 0 4px 16px rgb(0 0 0 / 0.52);
@@ -317,6 +322,7 @@
     --vl-grid-major: var(--vl-dark-grid-major);
 
     --vl-frame: var(--vl-dark-frame);
+    --vl-divider: var(--vl-dark-divider);
     --vl-on-structure: var(--vl-dark-on-structure);
 
     --vl-structure: var(--vl-dark-structure);
