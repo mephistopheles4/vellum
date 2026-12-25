@@ -1,8 +1,8 @@
 #!/usr/bin/env node
-// Two gates over the palettes:
+// Two gates over the palettes, both read from the roles the stylesheets resolve to:
 //   1. tokens.json and the theme stylesheets hold the same values.
-//   2. Text, status colours and lines stay readable on every surface and wash,
-//      measured on the roles the stylesheets resolve to, dark under both themes.
+//   2. Text, status colours and lines stay readable, and in dark every wash
+//      shows and frames stay quieter than text.
 //
 //   node scripts/contrast.mjs [root]
 import { readFileSync } from 'node:fs';
@@ -15,11 +15,17 @@ const tokens = JSON.parse(read('tokens.json'));
 // --- Stylesheet cascade ---------------------------------------------------
 
 function parseRules(rel) {
-  const css = read(rel)
-    .replace(/\/\*[\s\S]*?\*\//g, '')
-    .replace(/@media screen\s*\{/g, '');
+  const css = read(rel).replace(/\/\*[\s\S]*?\*\//g, '');
+  let screen = '';
+  const rest = css.replace(/@media screen\s*\{((?:[^{}]*\{[^{}]*\})*)\s*\}/g, (_, inner) => {
+    screen += inner;
+    return '';
+  });
+  if (`${rest}${screen}`.includes('@')) throw new Error(`${rel}: only a plain @media screen block is allowed`);
+  if (rest.includes('data-vl-scheme')) throw new Error(`${rel}: the dark scheme must sit inside @media screen`);
+
   const rules = [];
-  for (const [, selector, body] of css.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+  for (const [, selector, body] of `${rest}${screen}`.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
     const vars = {};
     for (const [, name, value] of body.matchAll(/(--vl-[\w-]+)\s*:\s*([^;]+);/g)) vars[name] = value.trim();
     rules.push({ selectors: selector.split(',').map((s) => s.trim()), vars });
@@ -51,11 +57,12 @@ function cascade(theme, dark) {
   return Object.assign({}, ...matched.map((m) => m.vars));
 }
 
-function lookup(vars, name) {
-  let value = vars[name];
-  for (let ref; (ref = /^var\((--vl-[\w-]+)\)$/.exec(value ?? '')); ) value = vars[ref[1]];
+function lookup(vars, name, seen) {
+  const value = vars[name];
   if (value === undefined) throw new Error(`${name} is not defined`);
-  return value;
+  seen?.add(name);
+  const ref = /^var\((--vl-[\w-]+)\)$/.exec(value);
+  return ref ? lookup(vars, ref[1], seen) : value;
 }
 
 // --- Colour ---------------------------------------------------------------
@@ -90,31 +97,42 @@ function contrast(c1, c2) {
 const mismatches = [];
 const kebab = (s) => s.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`);
 
-function agree(theme, name, css, json) {
-  let same = false;
-  try {
-    same = parseColor(css).join() === parseColor(json).join();
-  } catch {}
-  if (!same) mismatches.push(`${theme}: ${name} is ${css} in the stylesheet, ${json} in tokens.json`);
+// "0 2px 10px rgb(20 23 28 / 0.09)" and "0 2px 10px rgba(20, 23, 28, 0.09)" are the same value.
+function normal(value) {
+  const [, lengths, color] = /^(.*?)((?:#|rgb).*)$/.exec(value) ?? [];
+  return color ? lengths + parseColor(color).join() : value;
 }
 
-// Dark's palette is read from its staged names: its themes fold some roles to ink.
-const STAGED_AS = { techCaution: 'caution', techNormal: 'normal' };
-let compared = 0;
-for (const [theme, t] of Object.entries(tokens.themes)) {
+const compared = new Set();
+function agree(theme, vars, name, json) {
+  const css = lookup(vars, name, compared);
+  if (json === undefined || normal(css) !== normal(json)) {
+    mismatches.push(`${theme}: ${name} is ${css} in the stylesheet, ${json} in tokens.json`);
+  }
+}
+
+for (const theme of ['sheet', 'site', 'dark']) {
+  const t = tokens.themes[theme];
   const vars = cascade(theme === 'dark' ? 'sheet' : theme, theme === 'dark');
-  const role = (key) => (theme === 'dark' ? `--vl-dark-${kebab(STAGED_AS[key] ?? key)}` : `--vl-${kebab(key)}`);
-  const pairs = [];
-  for (const [key, value] of Object.entries(t)) {
-    if (typeof value === 'string') pairs.push([role(key), value]);
-  }
-  for (const [key, value] of Object.entries(t.washes)) pairs.push([role(`wash-${key}`), value]);
   const ink = parseColor(t.ink).slice(0, 3).join(', ');
-  for (const [step, alpha] of Object.entries(t.inkAlphas)) {
-    pairs.push([role(step === 'grid' ? 'grid' : `ink-${step}`), `rgba(${ink}, ${alpha})`]);
+  for (const [key, value] of Object.entries(t)) {
+    // Failure is ink under sheet, so dark's failure colour shows only under site.
+    const from = theme === 'dark' && key === 'failure' ? cascade('site', true) : vars;
+    if (typeof value === 'string') agree(theme, from, `--vl-${kebab(key)}`, value);
   }
-  for (const [name, value] of pairs) agree(theme, name, lookup(vars, name), value);
-  compared += pairs.length;
+  for (const [key, value] of Object.entries(t.washes)) agree(theme, vars, `--vl-wash-${key}`, value);
+  for (const [step, alpha] of Object.entries(t.inkAlphas)) {
+    agree(theme, vars, step === 'grid' ? '--vl-grid' : `--vl-ink-${step}`, `rgba(${ink}, ${alpha})`);
+  }
+}
+const sheetVars = cascade('sheet', false);
+for (const [key, value] of Object.entries(tokens.elevation)) agree('sheet', sheetVars, `--vl-shadow-${key}`, value);
+
+// Every staged colour must have been compared, except those tokens.json does not carry.
+const STYLESHEET_ONLY = /^--vl-(sheet|site|dark)-(grid-(minor|major)|scrim)$|^--vl-(site|dark)-shadow-/;
+const staged = new Set(sheets.flatMap(({ vars }) => Object.keys(vars)).filter((n) => /^--vl-(sheet|site|dark)-/.test(n)));
+for (const name of staged) {
+  if (!compared.has(name) && !STYLESHEET_ONLY.test(name)) mismatches.push(`${name} has no value in tokens.json`);
 }
 
 // --- Gate 2: contrast -----------------------------------------------------
@@ -125,8 +143,8 @@ function check(label, fg, bg, min) {
   checks.push({ label, ratio, min, pass: ratio >= min });
 }
 
-const TEXT = ['ink', 'ink-80', 'ink-70', 'structure', 'caution', 'normal', 'failure'];
-const LINES = ['frame', 'ink-55'];
+const TEXT = ['ink', 'ink-80', 'ink-70', 'structure', 'caution', 'normal', 'failure', 'path', 'path-caught'];
+const LINES = ['frame', 'ink-55', 'state-rule', 'focus'];
 const WASHES = ['wash-neutral', 'wash-structure', 'wash-caution', 'wash-normal'];
 
 for (const [name, theme, dark] of [
@@ -148,6 +166,12 @@ for (const [name, theme, dark] of [
       for (const fg of TEXT) on(fg, surface, 4.5);
       for (const line of LINES) on(line, surface, 3);
     }
+    for (const wash of WASHES) {
+      for (const surface of ['paper', 'surface']) on(wash, surface, 1.15);
+    }
+    if (contrast(color('frame'), paper) >= contrast(over(color('ink-70'), paper), paper)) {
+      mismatches.push(`${name}: --vl-frame must be quieter than --vl-ink-70`);
+    }
   } else {
     for (const fg of TEXT) on(fg, 'paper', 4.5);
     for (const line of LINES) on(line, 'paper', 3);
@@ -155,7 +179,7 @@ for (const [name, theme, dark] of [
     on('ink-70', 'wash-neutral', 4.5);
   }
 
-  for (const fg of ['syntax', 'tech-caution', 'tech-normal']) on(fg, 'paper-tech', 4.5);
+  for (const fg of ['syntax', 'tech-caution', 'tech-normal', 'tech-path', 'tech-path-caught']) on(fg, 'paper-tech', 4.5);
   on('deep-ink', 'deep', 4.5);
   on('deep-line', 'deep', 3);
   on('on-structure', 'structure', 4.5);
@@ -170,7 +194,7 @@ for (const m of mismatches) console.error(`MISMATCH  ${m}`);
 
 const failed = checks.filter((c) => !c.pass).length;
 if (failed || mismatches.length) {
-  console.error(`\n${failed} contrast check(s) failed, ${mismatches.length} theme value(s) wrong.`);
+  console.error(`\n${failed} contrast check(s) failed, ${mismatches.length} theme rule(s) broken.`);
   process.exit(1);
 }
-console.log(`\nAll ${checks.length} contrast checks passed; ${compared} theme values match tokens.json.`);
+console.log(`\nAll ${checks.length} contrast checks passed; ${staged.size} staged values checked against tokens.json.`);

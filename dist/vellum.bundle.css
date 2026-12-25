@@ -1774,3 +1774,14 @@
   background-color: var(--vl-caution);
   color: var(--vl-paper);
 }
+
+/* DARK FOCUS -------------------------------------------------------------- */
+@media screen {
+  /* The focus hue is also a fill hue in dark, so filled cells take a paper ring. */
+  [data-vl-scheme="dark"] :is(.vl-matrix-cell--normal, .vl-matrix-cell--caution) {
+    --vl-focus: var(--vl-paper);
+  }
+  [data-vl-scheme="dark"] .vl-tool-index-row[aria-current="true"]:focus-visible {
+    outline: var(--vl-rule-bold) solid var(--vl-focus);
+  }
+}

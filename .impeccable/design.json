@@ -161,7 +161,7 @@
     "rules": [
       {
         "name": "The Paper-First Dominance Rule",
-        "body": "Keep paper and ink at roughly 90% of viewport area, reserving semantic hues strictly for workflow structure, matrix states, inline blanks, and measured surface washes (7% light, 12–14% dark).",
+        "body": "Keep paper and ink at roughly 90% of viewport area, reserving semantic hues strictly for workflow structure, matrix states, inline blanks, and measured surface washes (7% film in light, solid tints in dark).",
         "section": "colors"
       },
       {
