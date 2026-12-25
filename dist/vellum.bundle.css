@@ -1775,8 +1775,11 @@
   color: var(--vl-paper);
 }
 
-/* DARK FOCUS -------------------------------------------------------------- */
+/* DARK FOCUS & CONTROL OUTLINES ------------------------------------------- */
 @media screen {
+  [data-vl-scheme="dark"] :is(.vl-seg, .vl-switch-track) {
+    border-color: var(--vl-frame);
+  }
   /* The focus hue is also a fill hue in dark, so filled cells take a paper ring. */
   [data-vl-scheme="dark"] :is(.vl-matrix-cell--normal, .vl-matrix-cell--caution) {
     --vl-focus: var(--vl-paper);

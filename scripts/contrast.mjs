@@ -27,7 +27,7 @@ function parseRules(rel) {
   const rules = [];
   for (const [, selector, body] of `${rest}${screen}`.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
     const vars = {};
-    for (const [, name, value] of body.matchAll(/(--vl-[\w-]+)\s*:\s*([^;]+);/g)) vars[name] = value.trim();
+    for (const [, name, value] of body.matchAll(/(--vl-[\w-]+)\s*:\s*([^;]+)/g)) vars[name] = value.trim();
     rules.push({ selectors: selector.split(',').map((s) => s.trim()), vars });
   }
   return rules;
