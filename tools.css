@@ -19,7 +19,7 @@
   display: flex;
   flex-direction: column;
   min-width: 0;
-  border: var(--vl-rule-bold) solid var(--vl-ink);
+  border: var(--vl-rule-bold) solid var(--vl-frame);
   background-color: var(--vl-surface);
 }
 
@@ -271,7 +271,7 @@
   letter-spacing: var(--vl-track-label);
   font-weight: 500;
   padding: 0 var(--vl-s2);
-  border: var(--vl-rule-hair) solid var(--vl-ink);
+  border: var(--vl-rule-hair) solid var(--vl-frame);
   color: var(--vl-ink);
   background: transparent;
   cursor: pointer;

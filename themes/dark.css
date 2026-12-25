@@ -1,41 +1,46 @@
 /* VELLUM · DARK SCHEME LAYER
+   Blueprint: navy sheets on a deeper board, pale blue lines. Surfaces and washes
+   are solid, so a role is the same colour wherever it is used.
    Screen-only opt-in layer over whichever theme is active. Print stays on paper.
    Place data-vl-scheme="dark" on the SAME element as data-vl-theme. */
 :root {
-  --vl-dark-paper: #171412;
-  --vl-dark-ground: #100e0d;
-  --vl-dark-surface: rgb(28 24 21 / 0.88);
-  --vl-dark-paper-tech: #131b23;
-  --vl-dark-ink: #ece6df;
+  --vl-dark-paper: #102838;
+  --vl-dark-ground: #091824;
+  --vl-dark-surface: #163246;
+  --vl-dark-paper-tech: #0a2032;
+  --vl-dark-ink: #dce8ec;
 
-  --vl-dark-ink-80: rgb(236 230 223 / 0.80);
-  --vl-dark-ink-70: rgb(236 230 223 / 0.70);
-  --vl-dark-ink-55: rgb(236 230 223 / 0.55);
-  --vl-dark-ink-30: rgb(236 230 223 / 0.28);
-  --vl-dark-ink-12: rgb(236 230 223 / 0.12);
-  --vl-dark-grid: rgb(236 230 223 / 0.045);
-  --vl-dark-grid-minor: rgb(236 230 223 / 0.032);
-  --vl-dark-grid-major: rgb(236 230 223 / 0.075);
+  --vl-dark-ink-80: rgb(220 232 236 / 0.80);
+  --vl-dark-ink-70: rgb(220 232 236 / 0.70);
+  --vl-dark-ink-55: rgb(220 232 236 / 0.55);
+  --vl-dark-ink-30: rgb(220 232 236 / 0.28);
+  --vl-dark-ink-12: rgb(220 232 236 / 0.12);
+  --vl-dark-grid: rgb(220 232 236 / 0.045);
+  --vl-dark-grid-minor: rgb(220 232 236 / 0.032);
+  --vl-dark-grid-major: rgb(220 232 236 / 0.075);
 
-  --vl-dark-structure: #6fa9d1;
-  --vl-dark-caution: #d98a3c;
-  --vl-dark-normal: #4fae6d;
-  --vl-dark-failure: #ef6f52;
-  --vl-dark-syntax: #6fa9d1;
+  --vl-dark-frame: #86a5b7;
+  --vl-dark-on-structure: #102838;
 
-  --vl-dark-deep: #25201c;
-  --vl-dark-deep-line: #d4c8be;
-  --vl-dark-deep-ink: #ece6df;
+  --vl-dark-structure: #8ec5e8;
+  --vl-dark-caution: #ecae66;
+  --vl-dark-normal: #86d09e;
+  --vl-dark-failure: #f8a28d;
+  --vl-dark-syntax: #8ec5e8;
 
-  --vl-dark-wash-neutral: rgb(236 230 223 / 0.12);
-  --vl-dark-wash-structure: rgb(111 169 209 / 0.14);
-  --vl-dark-wash-caution: rgb(217 138 60 / 0.14);
-  --vl-dark-wash-normal: rgb(79 174 109 / 0.14);
+  --vl-dark-deep: #123a5a;
+  --vl-dark-deep-line: #9fc0d6;
+  --vl-dark-deep-ink: #dce8ec;
+
+  --vl-dark-wash-neutral: #223f51;
+  --vl-dark-wash-structure: #1b4868;
+  --vl-dark-wash-caution: #453a28;
+  --vl-dark-wash-normal: #1c4a3f;
 
   --vl-dark-shadow-panel: 0 2px 8px rgb(0 0 0 / 0.45);
   --vl-dark-shadow-sheet: 0 4px 16px rgb(0 0 0 / 0.52);
   --vl-dark-shadow-overlay: 0 8px 28px rgb(0 0 0 / 0.65);
-  --vl-dark-scrim: rgb(16 14 13 / 0.65);
+  --vl-dark-scrim: rgb(4 12 19 / 0.70);
 }
 
 @media screen {
@@ -53,6 +58,9 @@
     --vl-grid: var(--vl-dark-grid);
     --vl-grid-minor: var(--vl-dark-grid-minor);
     --vl-grid-major: var(--vl-dark-grid-major);
+
+    --vl-frame: var(--vl-dark-frame);
+    --vl-on-structure: var(--vl-dark-on-structure);
 
     --vl-structure: var(--vl-dark-structure);
     --vl-caution: var(--vl-dark-caution);

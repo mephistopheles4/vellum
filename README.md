@@ -36,7 +36,7 @@ Drafting surfaces stay on warm cotton vellum (`#f7f8f5` paper over `#f1f2ee` fie
 
 </details>
 
-All palettes, strokes, and washes are contrast-verified by [`scripts/contrast.mjs`](scripts/contrast.mjs) across every theme (`51/51` WCAG AA checks).
+All palettes, strokes, and washes are contrast-verified by [`scripts/contrast.mjs`](scripts/contrast.mjs) on every theme, dark surface and dark wash.
 
 ## Two ways to use it
 
@@ -61,7 +61,7 @@ Import [`styles.css`](styles.css) for the full component kit (`vellum.css`, `too
 | [`fonts/`](fonts/) | Self-hosted `Archivo Black`, `Archivo`, `Public Sans`, and `Chivo Mono` WOFF2 subsets + SIL OFL 1.1 texts |
 | [`dist/`](dist/) | Generated CSP-clean bundles (`tokens.css`, `vellum.bundle.css`, `vellum.behaviours.js`) |
 | [`bench/index.html`](bench/index.html) | Four-archetype specimen bench testing Workbench, Matrix, Document, and Site side by side |
-| [`scripts/`](scripts/) | `build.mjs` (bundle & CSP gate), `contrast.mjs` (51 WCAG AA checks), and `cards.mjs` (README/social SVGs) |
+| [`scripts/`](scripts/) | `build.mjs` (bundle & CSP gate), `contrast.mjs` (WCAG AA ratios, and theme files against `tokens.json`), and `cards.mjs` (README/social SVGs) |
 
 ## Used by
 
@@ -77,7 +77,7 @@ Import [`styles.css`](styles.css) for the full component kit (`vellum.css`, `too
 npm run check
 ```
 
-Rebuilds [`dist/`](dist/) (`build.mjs`), verifies all `51` WCAG AA contrast ratios (`contrast.mjs`), and regenerates the light cotton README/social plates (`cards.mjs`). Requires Node 24+ with zero third-party npm dependencies.
+Rebuilds [`dist/`](dist/) (`build.mjs`), verifies the WCAG AA contrast ratios and that the theme files match `tokens.json` (`contrast.mjs`), and regenerates the light cotton README/social plates (`cards.mjs`). Requires Node 24+ with zero third-party npm dependencies.
 
 ## License
 
