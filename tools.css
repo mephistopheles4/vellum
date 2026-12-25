@@ -395,8 +395,9 @@
 .vl-tool-index-row--normal {
   background: var(--vl-wash-normal);
 }
+/* A bold outline, not a wash: the neutral wash means hover. */
 .vl-tool-index-row--failure {
-  background: var(--vl-wash-neutral);
+  box-shadow: inset 0 0 0 var(--vl-rule-bold) var(--vl-failure);
 }
 .vl-tool-index-row[aria-current="true"] {
   background: var(--vl-wash-structure);
@@ -431,6 +432,16 @@
 .vl-code-site--caught { color: var(--vl-path-caught); border-bottom: var(--vl-rule-hair) solid var(--vl-path-caught); }
 
 /* MATRIX CELLS ------------------------------------------------------------ */
+/* The focus hue is also a fill hue, so filled cells take a paper ring, drawn
+   inside the fill: outside it would be paper on paper. */
+.vl-matrix-cell--normal,
+.vl-matrix-cell--caution {
+  --vl-focus: var(--vl-paper);
+}
+.vl-matrix-cell--normal:focus-visible,
+.vl-matrix-cell--caution:focus-visible {
+  outline-offset: -4px;
+}
 .vl-matrix-cell--normal {
   background-color: var(--vl-normal);
   color: var(--vl-paper);
@@ -440,14 +451,10 @@
   color: var(--vl-paper);
 }
 
-/* DARK FOCUS & CONTROL OUTLINES ------------------------------------------- */
+/* DARK CONTROL OUTLINES & SELECTED-ROW FOCUS ------------------------------ */
 @media screen {
   [data-vl-scheme="dark"] :is(.vl-seg, .vl-switch-track) {
     border-color: var(--vl-frame);
-  }
-  /* The focus hue is also a fill hue in dark, so filled cells take a paper ring. */
-  [data-vl-scheme="dark"] :is(.vl-matrix-cell--normal, .vl-matrix-cell--caution) {
-    --vl-focus: var(--vl-paper);
   }
   [data-vl-scheme="dark"] .vl-tool-index-row[aria-current="true"]:focus-visible {
     outline: var(--vl-rule-bold) solid var(--vl-focus);

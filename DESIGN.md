@@ -248,7 +248,8 @@ Every interactive primitive is keyboard-accessible, avoids inline JS style mutat
 
 ### Tabs & Split Panes
 - **Style:** Horizontal tabs with `1px` baseline and `2px` solid Charcoal Ink active indicator (`12px 24px` padding), supporting `ArrowLeft`/`ArrowRight`/`Home`/`End` keyboard focus movement and neutral wash hover.
-- **Index Rows:** `1px` bottom divider grid rows displaying pass/Caution/violation state stamps, shifting to cobalt 7% structure wash with inset outline (`1.5px solid #1b5788`) on selection.
+- **Index Rows:** `1px` bottom divider grid rows displaying pass/Caution/violation state stamps, shifting to cobalt 7% structure wash with inset outline (`1.5px solid #1b5788`) on selection. Hover takes the neutral wash; a violation row takes no wash, only a `2px` inset outline in the failure colour, so the two differ by shape even where failure is ink.
+- **Matrix Cells:** Filled cells show keyboard focus as a paper ring inside the fill, because the focus hue is also a fill hue.
 
 ### Signature Components
 - **Architectural Zone Border:** Continuous full-span `1.5px` `--vl-frame` lines and `1–5` / `A–C` numbered/lettered perimeter tick margins uniting the top, bottom, left, and right edges of full sheets.
