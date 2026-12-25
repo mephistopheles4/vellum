@@ -494,6 +494,9 @@
   [data-vl-scheme="dark"][data-vl-theme="site"] :is(.vl-tool-index-row--normal, .vl-tool-index-row--caution):not(:hover, [aria-current="true"]) {
     background: transparent;
   }
+  [data-vl-scheme="dark"] :is(.vl-input, .vl-select, .vl-textarea):focus-visible {
+    outline-width: var(--vl-rule-bold);
+  }
   [data-vl-scheme="dark"] :is(.vl-seg, .vl-switch-track) {
     border-color: var(--vl-frame);
   }
