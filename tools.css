@@ -484,6 +484,16 @@
   [data-vl-scheme="dark"][data-vl-theme="site"] .vl-matrix-cell--caution {
     box-shadow: inset 0 0 0 var(--vl-rule-hair) var(--vl-frame);
   }
+  /* Pointing at a safe control is not a caution. Reset keeps its warning hue. */
+  [data-vl-scheme="dark"] .vl-tool-chip:hover:not(.vl-tool-chip--on, .vl-tool-chip--disabled, :disabled, [data-vl-reset], .vl-deep-band *) {
+    background-color: var(--vl-wash-neutral);
+    border-color: var(--vl-ink);
+    color: var(--vl-ink);
+  }
+  /* In site these washes equal the hover wash, so a row at rest goes plain. */
+  [data-vl-scheme="dark"][data-vl-theme="site"] :is(.vl-tool-index-row--normal, .vl-tool-index-row--caution):not(:hover, [aria-current="true"]) {
+    background: transparent;
+  }
   [data-vl-scheme="dark"] :is(.vl-seg, .vl-switch-track) {
     border-color: var(--vl-frame);
   }

@@ -241,7 +241,7 @@ Every interactive primitive is keyboard-accessible, avoids inline JS style mutat
 - **Two-Step Reset & Mechanical Toggle:** Reset buttons escalate from bordered chip -> caution `CONFIRM RESET?` state -> `UNDO RESET`; boolean tracks pair an uppercase label with a rectangular `24x14px` sliding track and `8x8px` square knob.
 
 ### Chips
-- **Style:** Unified `30px` height (`0 12px` padding; `30x30px` square with `16px` stroke icon for the header scheme toggle) with `1px` solid `--vl-frame` border over transparent cotton paper, shifting on hover to Signal Ochre ink/border with 7% caution wash, and solid Charcoal Ink fill when active (`ALL FRAMES` / `CAUGHT`).
+- **Style:** Unified `30px` height (`0 12px` padding; `30x30px` square with `16px` stroke icon for the header scheme toggle) with `1px` solid `--vl-frame` border over transparent cotton paper, shifting on hover to Signal Ochre ink/border with 7% caution wash (in dark, to ink on the neutral wash, so a safe control never looks like a warning), and solid Charcoal Ink fill when active (`ALL FRAMES` / `CAUGHT`).
 
 ### Cards / Containers & Dialogs
 - **Style:** Square `0px` corners with bold `2px` outer `--vl-frame` borders (`.vl-sheet`, `.plate-band`), `36px` internal padding on full sheets, or fanned rotated backing layers over the drafting field.

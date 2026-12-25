@@ -96,6 +96,7 @@
   }
 
   [data-vl-scheme="dark"][data-vl-theme="site"] {
+    --vl-focus: var(--vl-dark-ink);
     --vl-structure: var(--vl-dark-structure);
     --vl-failure: var(--vl-dark-failure);
     --vl-caution: var(--vl-ink);

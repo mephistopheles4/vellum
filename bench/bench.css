@@ -273,6 +273,9 @@ body.vl-paper {
 }
 
 @media screen {
+  [data-vl-scheme="dark"] .matrix-btn:hover {
+    filter: brightness(1.15);
+  }
   [data-vl-scheme="dark"] .comp-frame .vl-zones-edge {
     color: var(--vl-ink-70);
   }
