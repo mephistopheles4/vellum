@@ -799,6 +799,14 @@ body.vl-paper {
   flex-wrap: wrap;
 }
 
+/* A semibold line, held narrow so it wraps between the dense chips. */
+.plate-dense-line {
+  max-width: 17rem;
+  font-weight: 600;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
 .plate-split {
   display: grid;
   grid-template-columns: minmax(0, 380px) var(--vl-s2) minmax(0, 1fr);
