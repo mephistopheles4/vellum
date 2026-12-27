@@ -803,7 +803,6 @@ body.vl-paper {
 .plate-dense-line {
   max-width: 17rem;
   font-weight: 600;
-  line-height: 1.8;
   overflow-wrap: anywhere;
 }
 
