@@ -54,7 +54,7 @@ Additional consumers include programmatic SVG generators (`grimoire/docs/brand/c
 
 ## Evidence on Hand
 
-Reference repositories and incumbent implementations exist on disk (`h:\src\aviation-design-system`, `h:\src\grimoire`, `h:\src\aymandiab.com`, and `the-pact`). No Vellum implementation code exists yet. The confirmed first proving surface is a **4-Archetype Specimen Bench** (Workbench, Matrix, Document, Site).
+Vellum ships from this repository: tokens, themes, components and behaviours, with built bundles in `dist/`. Scriptorium (`the-pact`), the grimoire skill pages and `aymandiab.com` already run on it. The proving surface is the **4-Archetype Specimen Bench** (Workbench, Matrix, Document, Site) in `bench/index.html`. The system it replaced, `aviation-design-system`, is archived.
 
 ## Product Principles
 
