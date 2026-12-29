@@ -37,6 +37,13 @@ Don't add Cyberimpact's placeholders, such as the email address or the mailing I
 4. Look at **Preview in browser** too, on a wide and a narrow window.
 5. Do the same for French.
 
+What the editor does to the code. The first three break the design, so `npm run check` and `fill` stop on code that would allow them:
+
+- It turns `font-weight:bold` on a heading into a second bold inside it. A heading sets no weight.
+- It centres a nested table that has no `align`.
+- It wraps a link that sits right in a cell in a paragraph with its own margins. The button's link has its own `<p style="margin:0;…">`.
+- It wraps the logo in two small tables, and keeps the head's style block. Neither changes the design.
+
 ## Before you send
 
 - [ ] **Choose "Anonymized statistics"** (step 6 of the mailing). Cyberimpact starts on detailed statistics, which tie opens and clicks to a reader's address. The website's privacy page says they aren't tied.
