@@ -60,9 +60,9 @@ Import [`styles.css`](styles.css) for the full component kit (`vellum.css`, `too
 | [`behaviours.js`](behaviours.js) | Delegated `data-vl-*` interactions with zero external dependencies |
 | [`fonts/`](fonts/) | Self-hosted `Archivo Black`, `Archivo`, `Public Sans`, and `Chivo Mono` WOFF2 subsets + SIL OFL 1.1 texts |
 | [`dist/`](dist/) | Generated CSP-clean bundles (`tokens.css`, `vellum.bundle.css`, `vellum.behaviours.js`) |
-| [`email/`](email/) | The newsletter's email in English and French, and how to fill it, check it and put it in Cyberimpact |
+| [`email/`](email/) | A newsletter email template, its blanks and a made-up sample |
 | [`bench/index.html`](bench/index.html) | Four-archetype specimen bench testing Workbench, Matrix, Document, and Site side by side |
-| [`scripts/`](scripts/) | `build.mjs` (bundle & CSP gate), `contrast.mjs` (WCAG AA ratios, and theme files against `tokens.json`), `cards.mjs` (README/social SVGs), and `email.mjs` (the newsletter's email) |
+| [`scripts/`](scripts/) | `build.mjs` (bundle & CSP gate), `contrast.mjs` (WCAG AA ratios, and theme files against `tokens.json`), `cards.mjs` (README/social SVGs), and `email.mjs` (the newsletter email) |
 
 ## Used by
 

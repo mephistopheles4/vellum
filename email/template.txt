@@ -1,17 +1,17 @@
-Ayman Diab
-{{word.newsletter}}
+{{author}}
+{{newsletter}}
 
 {{title}}
 
 {{note}}
 
-Ayman
+{{signature}}
 
 ----------------------------------------
 
 {{opening}}
 
-{{word.read}}{{word.colon}}
+{{button}}{{colon}}
 {{article_url}}
 
-{{listen}}
+{{aside}}

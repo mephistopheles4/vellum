@@ -5,6 +5,3 @@ node_modules/
 .impeccable/mocks/
 .impeccable/review/
 .impeccable/config.local.json
-
-# Real newsletters: their text may not be public yet.
-email/private/
