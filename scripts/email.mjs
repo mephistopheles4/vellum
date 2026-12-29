@@ -38,7 +38,7 @@ function cell({ width, height, colour, span }) {
 export function render(lang, issue) {
   const word = words[lang];
   for (const field of ['title', 'note', 'opening', 'article_url', 'logo_url']) {
-    if (!issue[field].trim()) throw new Error(`${lang}: "${field}" is empty`);
+    if (!issue[field]?.trim()) throw new Error(`${lang}: "${field}" is empty`);
   }
   if (!Array.isArray(issue.listen)) throw new Error(`${lang}: "listen" must be a list: [], ["article"], ["podcast"] or both`);
   const sound = [...issue.listen].sort().join('+');
@@ -69,7 +69,7 @@ export function render(lang, issue) {
       ...named('site', site), ...named('word', word), wall, font,
       title: escape(issue.title), article_url: url, logo_url: escape(issue.logo_url),
       note: paragraphs(issue.note).map((s) => p(escape(s), 18, 28, '0 0 10px')).join('\n'),
-      opening: paragraphs(issue.opening).map((s) => p((s), 18, 29, '0 0 14px')).join('\n'),
+      opening: paragraphs(issue.opening).map((s) => p(escape(s), 18, 29, '0 0 14px')).join('\n'),
       listen: listen && p(escape(listen).replace(/\[([^\]]+)\]/g, link), 16, 25, '0', site.deepInk),
     }),
     text: fill(read('email/template.txt'), {
@@ -84,7 +84,7 @@ export function render(lang, issue) {
 // Of the closing tags only </a> counts: it says which words are the link.
 export function outline(html) {
   const lines = [];
-  const body = html.replace(/<!--[\s\S]*?-->/g, '').replace(/^[\s\S]*?<body[^>]*>|<\/body>[\s\S]*$/gi, '').replace(/<\/[^>]*>/gi, '');
+  const body = html.replace(/<!--[\s\S]*?-->/g, '').replace(/^[\s\S]*?<body[^>]*>|<\/body>[\s\S]*$/gi, '').replace(/<\/(?!a\s*>)[^>]*>/gi, '');
   for (const [, tag, attrs, text] of body.matchAll(/<(\/?[a-z][\w-]*)((?:"[^"]*"|'[^']*'|[^>"'])*)>|([^<]+)/gi)) {
     if (tag) {
       if (/^tbody$/i.test(tag)) continue;
