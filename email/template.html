@@ -11,6 +11,8 @@
 </style>
 </head>
 <body style="margin:0;padding:0;background-color:{{site.ground}};">
+<!-- The inbox shows this line after the subject. The email itself hides it. -->
+<div lang="{{word.lang}}" style="display:none;mso-hide:all;max-height:0;overflow:hidden;font-size:1px;line-height:1px;color:{{site.ground}};">{{preview}}</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="{{site.ground}}" lang="{{word.lang}}" style="width:100%;background-color:{{site.ground}};">
 <tr>
 <td align="center" style="padding:0 0 24px;">
@@ -37,7 +39,7 @@
 <tr>
 {{cell 8 0 wall}}
 <td class="first" colspan="6" align="left" bgcolor="{{site.paper}}" style="background-color:{{site.paper}};padding:26px 14px 18px;word-break:break-word;">
-<h1 class="title" style="margin:0 0 16px;font-family:{{font}};font-size:32px;line-height:36px;font-weight:bold;letter-spacing:-0.5px;color:{{site.ink}};">{{title}}</h1>
+<h1 class="title" style="margin:0 0 16px;font-family:{{font}};font-size:32px;line-height:36px;letter-spacing:-0.5px;color:{{site.ink}};">{{title}}</h1>
 <!-- Your note starts here -->
 {{note}}
 <!-- Your note ends here -->
@@ -89,9 +91,9 @@
 {{cell 6 0 site.paper}}
 {{cell 10 0 site.paper}}
 <td colspan="4" align="left" bgcolor="{{site.paper}}" style="background-color:{{site.paper}};">
-<table role="presentation" cellpadding="0" cellspacing="0" border="0">
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" align="left" style="margin-left:0;margin-right:auto;">
 <tr>
-<td align="center" bgcolor="{{site.ink}}" style="background-color:{{site.ink}};mso-padding-alt:14px 24px;"><a href="{{article_url}}" style="display:inline-block;padding:14px 24px;border:1px solid {{site.ink}};font-family:{{font}};font-size:17px;line-height:22px;font-weight:bold;color:{{site.paper}};text-decoration:none;">{{word.read}}</a></td>
+<td align="center" bgcolor="{{site.ink}}" style="background-color:{{site.ink}};mso-padding-alt:14px 24px;"><p style="margin:0;line-height:22px;"><a href="{{article_url}}" style="display:inline-block;padding:14px 24px;border:1px solid {{site.ink}};font-family:{{font}};font-size:17px;line-height:22px;font-weight:bold;color:{{site.paper}};text-decoration:none;">{{word.read}}</a></p></td>
 </tr>
 </table>
 </td>
@@ -141,7 +143,7 @@
 {{cell 8 0 wall}}
 {{cell 6 0 site.deep}}
 <td width="28" colspan="3" valign="top" bgcolor="{{site.deep}}" style="width:28px;background-color:{{site.deep}};">
-<table role="presentation" width="28" cellpadding="0" cellspacing="0" border="0">
+<table role="presentation" width="28" align="left" cellpadding="0" cellspacing="0" border="0">
 <tr>
 {{cell 28 28 site.deepLine}}
 </tr>

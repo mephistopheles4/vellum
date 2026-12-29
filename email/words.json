@@ -13,10 +13,10 @@
   "fr": {
     "lang": "fr-CA",
     "newsletter": "Notes de terrain",
-    "read": "Lire l'article au complet",
+    "read": "Lire l’article au complet",
     "colon": " :",
     "listen": {
-      "article": "Vous pouvez aussi [écouter cet article] sur mon site. C'est une voix IA.",
+      "article": "Vous pouvez aussi [écouter cet article] sur mon site. C’est une voix IA.",
       "podcast": "Vous pouvez aussi écouter [un balado sur cet article] sur mon site. Ce sont des voix IA.",
       "article+podcast": "Vous pouvez aussi [écouter cet article], ou [un balado à son sujet], sur mon site. Ce sont des voix IA."
     }

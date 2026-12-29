@@ -35,9 +35,17 @@ function cell({ width, height, colour, span }) {
   return `<td aria-hidden="true"${has(width, ` width="${width}"`)}${has(height, ` height="${height}"`)}${has(span, ` colspan="${span}"`)} bgcolor="${colour}" style="${has(width, `width:${width}px;`)}${has(height, `height:${height}px;`)}background-color:${colour};font-size:0;line-height:0;">&nbsp;</td>`;
 }
 
+// What Cyberimpact's editor rewrites when a template is pasted, so render() refuses to build it.
+function refuseWhatTheEditorBreaks(html) {
+  const nested = html.match(/<table\b[^>]*>/g).slice(1);
+  if (/<h\d[^>]*font-weight/.test(html)) throw new Error('A heading sets font-weight: the editor adds a second bold');
+  if (nested.some((table) => !/ align="/.test(table))) throw new Error('A nested table has no align: the editor centres it');
+  if (/<td[^>]*>\s*<a\b/.test(html)) throw new Error('A link sits right in a cell: the editor adds a paragraph with its own margins');
+}
+
 export function render(lang, issue) {
   const word = words[lang];
-  for (const field of ['title', 'note', 'opening', 'article_url', 'logo_url']) {
+  for (const field of ['title', 'preview', 'note', 'opening', 'article_url', 'logo_url']) {
     if (!issue[field]?.trim()) throw new Error(`${lang}: "${field}" is empty`);
   }
   if (!Array.isArray(issue.listen)) throw new Error(`${lang}: "listen" must be a list: [], ["article"], ["podcast"] or both`);
@@ -64,14 +72,17 @@ export function render(lang, issue) {
   const url = escape(issue.article_url);
   const link = (_, text) => `<a href="${url}" style="color:${site.deepInk};text-decoration:underline;">${text}</a>`;
 
+  const html = fill(read('email/template.html'), {
+    ...named('site', site), ...named('word', word), wall, font,
+    title: escape(issue.title), preview: escape(issue.preview), article_url: url, logo_url: escape(issue.logo_url),
+    note: paragraphs(issue.note).map((s) => p(escape(s), 18, 28, '0 0 10px')).join('\n'),
+    opening: paragraphs(issue.opening).map((s) => p(escape(s), 18, 29, '0 0 14px')).join('\n'),
+    listen: listen && p(escape(listen).replace(/\[([^\]]+)\]/g, link), 16, 25, '0', site.deepInk),
+  });
+  refuseWhatTheEditorBreaks(html);
+
   return {
-    html: fill(read('email/template.html'), {
-      ...named('site', site), ...named('word', word), wall, font,
-      title: escape(issue.title), article_url: url, logo_url: escape(issue.logo_url),
-      note: paragraphs(issue.note).map((s) => p(escape(s), 18, 28, '0 0 10px')).join('\n'),
-      opening: paragraphs(issue.opening).map((s) => p(escape(s), 18, 29, '0 0 14px')).join('\n'),
-      listen: listen && p(escape(listen).replace(/\[([^\]]+)\]/g, link), 16, 25, '0', site.deepInk),
-    }),
+    html,
     text: fill(read('email/template.txt'), {
       ...named('word', word), title: issue.title, article_url: issue.article_url,
       note: paragraphs(issue.note).join('\n\n'), opening: paragraphs(issue.opening).join('\n\n'),

@@ -16,6 +16,7 @@ Vellum holds no outside addresses, so the logo's and the article's stay blank he
 1. Copy `sample.json` to `private/issue.json` and fill it in, for both languages:
    - `logo_url`: the logo's address. Upload the picture to Cyberimpact and copy the address its editor gives it. If you can't get one, use the icon already public on the website. The website's host would then see readers' IP addresses when they open the email.
    - `title`, `opening` and `article_url`: from the article.
+   - `preview`: one short sentence, up to about 100 characters. The inbox shows it after the subject, and the email hides it. Cyberimpact has no field for it with an HTML template.
    - `note`: your own two or three lines. The template signs them.
    - In any text, type `\n\n` between two paragraphs and `\"` for a straight quotation mark: `"One.\n\nTwo, \"quoted\"."`
    - `listen`: `["article"]` if the article can be listened to, `["podcast"]` if it has a podcast, both, or `[]` for neither. With `[]`, the listening line is left out.
@@ -37,10 +38,17 @@ Don't add Cyberimpact's placeholders, such as the email address or the mailing I
 4. Look at **Preview in browser** too, on a wide and a narrow window.
 5. Do the same for French.
 
+What the editor does to the code. The first three break the design, so `npm run check` and `fill` stop on code that would allow them:
+
+- It turns `font-weight:bold` on a heading into a second bold inside it. A heading sets no weight.
+- It centres a nested table that has no `align`.
+- It wraps a link that sits right in a cell in a paragraph with its own margins. The button's link has its own `<p style="margin:0;…">`.
+- It wraps the logo in two small tables, and keeps the head's style block. Neither changes the design.
+
 ## Before you send
 
 - [ ] **Choose "Anonymized statistics"** (step 6 of the mailing). Cyberimpact starts on detailed statistics, which tie opens and clicks to a reader's address. The website's privacy page says they aren't tied.
 - [ ] **Leave Google Analytics off** (step 12). It adds tracking tags to every link.
 - [ ] The mailing's language matches the email's, because the footer follows it.
-- [ ] The preview text is filled in.
+- [ ] The preview text shows in the inbox, and not in the email.
 - [ ] A test mailing looks right on a phone and a computer, in dark mode, and with images off.
