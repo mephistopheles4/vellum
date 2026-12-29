@@ -95,6 +95,25 @@ export function outline(html) {
   return lines;
 }
 
+// The lines only one side has, in order, so one added tag doesn't mark everything after it.
+export function changes(sent, saved) {
+  const common = Array.from({ length: sent.length + 1 }, () => new Array(saved.length + 1).fill(0));
+  for (let i = sent.length - 1; i >= 0; i--) {
+    for (let j = saved.length - 1; j >= 0; j--) {
+      common[i][j] = sent[i] === saved[j] ? common[i + 1][j + 1] + 1 : Math.max(common[i + 1][j], common[i][j + 1]);
+    }
+  }
+  const out = [];
+  let i = 0;
+  let j = 0;
+  while (i < sent.length || j < saved.length) {
+    if (i < sent.length && j < saved.length && sent[i] === saved[j]) { i++; j++; }
+    else if (j === saved.length || (i < sent.length && common[i + 1][j] >= common[i][j + 1])) out.push(`- ${sent[i++]}`);
+    else out.push(`+ ${saved[j++]}`);
+  }
+  return out;
+}
+
 function save(dir, name, { html, text }) {
   mkdirSync(resolve(root, dir), { recursive: true });
   for (const [ext, content] of [['html', html], ['txt', text]]) {
@@ -113,11 +132,8 @@ function main([command, ...args]) {
     }
   } else if (command === 'compare' && args.length === 2) {
     const [sent, saved] = args.map((f) => outline(readFileSync(resolve(f), 'utf8')));
-    const changed = [];
-    for (let i = 0; i < Math.max(sent.length, saved.length); i++) {
-      if (sent[i] !== saved[i]) changed.push(`${i + 1}\n  sent:  ${sent[i] ?? '(nothing)'}\n  saved: ${saved[i] ?? '(nothing)'}`);
-    }
-    console.log(changed.length ? `${changed.length} differences. The first is the one to read: a missing tag shifts every line after it.\n${changed.slice(0, 20).join('\n')}` : 'The same code.');
+    const changed = changes(sent, saved);
+    console.log(changed.length ? `${changed.length} changes, - as sent, + as saved:\n${changed.join('\n')}` : 'The same code.');
     if (changed.length) process.exitCode = 1;
   } else {
     throw new Error('Use: email.mjs | email.mjs fill <issue.json> | email.mjs compare <sent.html> <saved.html>');

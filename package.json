@@ -8,6 +8,8 @@
     "build": "node scripts/build.mjs",
     "contrast": "node scripts/contrast.mjs",
     "cards": "node scripts/cards.mjs",
-    "check": "node scripts/build.mjs && node scripts/contrast.mjs && node scripts/cards.mjs"
+    "email": "node scripts/email.mjs",
+    "test": "node --test scripts/*.test.mjs",
+    "check": "node scripts/build.mjs && node scripts/contrast.mjs && node scripts/cards.mjs && node scripts/email.mjs"
   }
 }
