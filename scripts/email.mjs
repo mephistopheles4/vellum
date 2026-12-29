@@ -26,12 +26,13 @@ const wall = inkOnPaper(site.inkAlphas['80']);
 
 const escape = (s) => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll('\u00a0', '&nbsp;');
 const paragraphs = (s) => s.trim().split(/\n\s*\n/);
-const p = (html, size, height, margin) =>
-  `<p style="margin:${margin};font-family:${font};font-size:${size}px;line-height:${height}px;color:${site.ink};">${html}</p>`;
+const p = (html, size, height, margin, colour = site.ink) =>
+  `<p style="margin:${margin};font-family:${font};font-size:${size}px;line-height:${height}px;color:${colour};">${html}</p>`;
 
-function cell(width, height, colour) {
-  const h = Number(height);
-  return `<td width="${width}"${h ? ` height="${h}"` : ''}${colour ? ` bgcolor="${colour}"` : ''} style="width:${width}px;${h ? `height:${h}px;` : ''}${colour ? `background-color:${colour};` : ''}font-size:0;line-height:0;">&nbsp;</td>`;
+// An empty cell that draws a piece of wall, floor or line. Height 0 follows the row. No width takes what is left.
+function cell({ width, height, colour, span }) {
+  const has = (n, text) => (Number(n) ? text : '');
+  return `<td${has(width, ` width="${width}"`)}${has(height, ` height="${height}"`)}${has(span, ` colspan="${span}"`)} bgcolor="${colour}" style="${has(width, `width:${width}px;`)}${has(height, `height:${height}px;`)}background-color:${colour};font-size:0;line-height:0;">&nbsp;</td>`;
 }
 
 export function render(lang, issue) {
@@ -44,15 +45,24 @@ export function render(lang, issue) {
   if (sound && !word.listen[sound]) throw new Error(`${lang}: "listen" can hold "article" and "podcast", not "${sound}"`);
   const listen = sound ? word.listen[sound] : '';
 
-  const fill = (template, values) => template.replace(/\{\{([^}]+)\}\}/g, (_, name) => {
-    const [kind, ...args] = name.split(' ');
-    if (kind === 'cell') return cell(args[0], args[1], args[2] && values[args[2]]);
-    if (!(name in values)) throw new Error(`Unknown blank: ${name}`);
-    return values[name];
-  });
+  // {{#listen}} to {{/listen}} is kept only with sound, and {{^listen}} to {{/listen}} only without.
+  const fill = (template, values) => {
+    const value = (name) => {
+      if (!(name in values)) throw new Error(`Unknown blank: ${name}`);
+      return values[name];
+    };
+    return template
+      .replace(/\{\{([#^])listen\}\}\n([\s\S]*?)\{\{\/listen\}\}\n/g, (_, when, part) => ((when === '#') === Boolean(listen) ? part : ''))
+      .replace(/\{\{([^}]+)\}\}/g, (_, name) => {
+        const [kind, ...args] = name.split(' ');
+        if (kind === 'cell') return cell({ width: args[0], height: args[1], colour: value(args[2]) });
+        if (kind === 'rest') return cell({ height: args[0], colour: value(args[1]), span: args[2] });
+        return value(name);
+      });
+  };
   const named = (prefix, from) => Object.fromEntries(Object.entries(from).map(([k, v]) => [`${prefix}.${k}`, v]));
   const url = escape(issue.article_url);
-  const link = (_, text) => `<a href="${url}" style="color:${site.structure};text-decoration:underline;">${text}</a>`;
+  const link = (_, text) => `<a href="${url}" style="color:${site.deepInk};text-decoration:underline;">${text}</a>`;
 
   return {
     html: fill(read('email/template.html'), {
@@ -60,7 +70,7 @@ export function render(lang, issue) {
       title: escape(issue.title), article_url: url, logo_url: escape(issue.logo_url),
       note: paragraphs(issue.note).map((s) => p(escape(s), 18, 28, '0 0 10px')).join('\n'),
       opening: paragraphs(issue.opening).map((s) => p(escape(s), 18, 29, '0 0 14px')).join('\n'),
-      listen: listen && p(escape(listen).replace(/\[([^\]]+)\]/g, link), 16, 25, '20px 0 0'),
+      listen: listen && p(escape(listen).replace(/\[([^\]]+)\]/g, link), 16, 25, '0', site.deepInk),
     }),
     text: fill(read('email/template.txt'), {
       ...named('word', word), title: issue.title, article_url: issue.article_url,

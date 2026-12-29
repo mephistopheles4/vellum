@@ -7,78 +7,161 @@
 <title>{{word.newsletter}}: {{title}}</title>
 <style>
 :root{color-scheme:light only}
-@media screen and (min-width:600px){.title{font-size:44px!important;line-height:48px!important}.opening{padding-right:32px!important}}
+@media screen and (min-width:600px){.title{font-size:44px!important;line-height:48px!important}.first{padding:40px 36px 20px!important}.words{padding-right:36px!important}}
 </style>
 </head>
 <body style="margin:0;padding:0;background-color:{{site.ground}};">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="{{site.ground}}" style="width:100%;background-color:{{site.ground}};">
 <tr>
-<td align="center" style="padding:24px 12px 32px;">
+<td align="center" style="padding:0 0 24px;">
 
 <table role="presentation" width="640" align="center" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:640px;">
 <tr>
+<td width="58" align="right" valign="middle" style="width:58px;padding:20px 0 18px;">
+<table role="presentation" width="44" align="right" cellpadding="0" cellspacing="0" border="0">
+<tr>
 <td width="44" height="44" align="center" valign="middle" bgcolor="{{site.ink}}" style="width:44px;height:44px;background-color:{{site.ink}};"><img src="{{logo_url}}" width="44" height="44" alt="A" style="display:block;width:44px;height:44px;border:0;font-family:{{font}};font-size:30px;line-height:44px;font-weight:bold;color:{{site.paper}};text-align:center;"></td>
-<td align="left" valign="middle" style="padding-left:12px;font-family:{{font}};font-size:18px;line-height:22px;font-weight:bold;color:{{site.ink}};">Ayman&nbsp;Diab</td>
-<td align="right" valign="middle" style="padding-left:12px;font-family:{{font}};font-size:18px;line-height:22px;color:{{site.ink}};">{{word.newsletter}}</td>
+</tr>
+</table>
+</td>
+<td align="left" valign="middle" style="padding:20px 0 18px 12px;font-family:{{font}};font-size:18px;line-height:22px;font-weight:bold;color:{{site.ink}};">Ayman&nbsp;Diab</td>
+<td align="right" valign="middle" style="padding:20px 14px 18px 12px;font-family:{{font}};font-size:18px;line-height:22px;color:{{site.ink}};">{{word.newsletter}}</td>
 </tr>
 </table>
 
-<table role="presentation" width="640" align="center" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:640px;">
+<!-- The building. Columns: wall, 6 floor, 10 floor, 8 line, 10 floor, 4 door leaf, words, wall. -->
+<table role="presentation" width="640" align="center" cellpadding="0" cellspacing="0" border="0" bgcolor="{{site.paper}}" style="width:100%;max-width:640px;background-color:{{site.paper}};">
 <tr>
-<td align="left" style="padding:34px 0 18px;"><h1 class="title" style="margin:0;font-family:{{font}};font-size:32px;line-height:36px;font-weight:bold;letter-spacing:-0.5px;color:{{site.ink}};">{{title}}</h1></td>
+{{rest 8 wall 8}}
 </tr>
 <tr>
-<td align="left" style="padding:0 0 22px;">
+{{cell 8 0 wall}}
+<td class="first" colspan="6" align="left" bgcolor="{{site.paper}}" style="background-color:{{site.paper}};padding:26px 14px 18px;">
+<h1 class="title" style="margin:0 0 16px;font-family:{{font}};font-size:32px;line-height:36px;font-weight:bold;letter-spacing:-0.5px;color:{{site.ink}};">{{title}}</h1>
 <!-- Your note starts here -->
 {{note}}
 <!-- Your note ends here -->
 <p style="margin:0;font-family:{{font}};font-size:18px;line-height:28px;font-weight:bold;color:{{site.ink}};">Ayman</p>
 </td>
+{{cell 8 0 wall}}
 </tr>
-</table>
+<tr>
+{{cell 8 28 wall}}
+{{cell 6 28 site.paper}}
+<td width="28" height="28" colspan="3" bgcolor="{{site.structure}}" style="width:28px;height:28px;background-color:{{site.structure}};border-radius:14px;font-size:0;line-height:0;">&nbsp;</td>
+{{rest 28 site.paper 2}}
+{{cell 8 28 wall}}
+</tr>
 
-<table role="presentation" width="640" align="center" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:640px;">
+<!-- The first door: a gap in the wall, then the open leaf. -->
 <tr>
-{{cell 8 30}}
-{{cell 16 30}}
-{{cell 8 30 site.structure}}
-{{cell 16 30}}
-<td height="30" style="height:30px;font-size:0;line-height:0;">&nbsp;</td>
-{{cell 8 30}}
+{{cell 8 3 wall}}
+{{cell 6 3 wall}}
+{{cell 10 3 site.paper}}
+{{cell 8 3 site.structure}}
+{{cell 10 3 site.paper}}
+{{rest 3 wall 2}}
+{{cell 8 3 wall}}
 </tr>
 <tr>
-{{cell 8 8 wall}}
-{{cell 16 8 site.paper}}
-{{cell 8 8 site.structure}}
-{{cell 16 8 site.paper}}
-<td height="8" bgcolor="{{wall}}" style="height:8px;background-color:{{wall}};font-size:0;line-height:0;">&nbsp;</td>
-{{cell 8 8 wall}}
+{{cell 8 26 wall}}
+{{cell 6 26 site.paper}}
+{{cell 10 26 site.paper}}
+{{cell 8 26 site.structure}}
+{{cell 10 26 site.paper}}
+{{cell 4 26 wall}}
+{{rest 26 site.paper}}
+{{cell 8 26 wall}}
 </tr>
 <tr>
 {{cell 8 0 wall}}
-{{cell 16 0 site.paper}}
+{{cell 6 0 site.paper}}
+{{cell 10 0 site.paper}}
 {{cell 8 0 site.structure}}
-{{cell 16 0 site.paper}}
-<td class="opening" align="left" bgcolor="{{site.paper}}" style="background-color:{{site.paper}};padding:24px 16px 12px 4px;">
+{{cell 10 0 site.paper}}
+<td class="words" colspan="2" align="left" bgcolor="{{site.paper}}" style="background-color:{{site.paper}};padding:0 12px 10px 8px;">
 {{opening}}
 </td>
 {{cell 8 0 wall}}
 </tr>
 <tr>
 {{cell 8 0 wall}}
-{{cell 16 0 site.paper}}
-<td colspan="3" align="left" bgcolor="{{site.paper}}" style="background-color:{{site.paper}};padding:0 16px 30px 0;">
+{{cell 6 0 site.paper}}
+{{cell 10 0 site.paper}}
+<td colspan="4" align="left" bgcolor="{{site.paper}}" style="background-color:{{site.paper}};">
 <table role="presentation" cellpadding="0" cellspacing="0" border="0">
 <tr>
 <td align="center" bgcolor="{{site.ink}}" style="background-color:{{site.ink}};mso-padding-alt:14px 24px;"><a href="{{article_url}}" style="display:inline-block;padding:14px 24px;border:1px solid {{site.ink}};font-family:{{font}};font-size:17px;line-height:22px;font-weight:bold;color:{{site.paper}};text-decoration:none;">{{word.read}}</a></td>
 </tr>
 </table>
+</td>
+{{cell 8 0 wall}}
+</tr>
+{{#listen}}
+<tr>
+{{cell 8 26 wall}}
+{{cell 6 26 site.paper}}
+{{cell 10 26 site.paper}}
+{{cell 8 26 site.structure}}
+{{cell 10 26 site.paper}}
+{{rest 26 site.paper 2}}
+{{cell 8 26 wall}}
+</tr>
+
+<!-- The listening room, and its door. -->
+<tr>
+{{cell 8 3 wall}}
+{{cell 6 3 wall}}
+{{cell 10 3 site.deep}}
+{{cell 8 3 site.deepLine}}
+{{cell 10 3 site.deep}}
+{{rest 3 wall 2}}
+{{cell 8 3 wall}}
+</tr>
+<tr>
+{{cell 8 26 wall}}
+{{cell 6 26 site.deep}}
+{{cell 10 26 site.deep}}
+{{cell 8 26 site.deepLine}}
+{{cell 10 26 site.deep}}
+{{cell 4 26 site.deepLine}}
+{{rest 26 site.deep}}
+{{cell 8 26 wall}}
+</tr>
+<tr>
+{{cell 8 12 wall}}
+{{cell 6 12 site.deep}}
+{{cell 10 12 site.deep}}
+{{cell 8 12 site.deepLine}}
+{{cell 10 12 site.deep}}
+{{rest 12 site.deep 2}}
+{{cell 8 12 wall}}
+</tr>
+<tr>
+{{cell 8 0 wall}}
+{{cell 6 0 site.deep}}
+<td width="28" colspan="3" valign="top" bgcolor="{{site.deep}}" style="width:28px;background-color:{{site.deep}};">
+<table role="presentation" width="28" cellpadding="0" cellspacing="0" border="0">
+<tr>
+{{cell 28 28 site.deepLine}}
+</tr>
+</table>
+</td>
+<td class="words" colspan="2" align="left" valign="top" bgcolor="{{site.deep}}" style="background-color:{{site.deep}};padding:0 12px 26px 14px;">
 {{listen}}
 </td>
 {{cell 8 0 wall}}
 </tr>
+{{/listen}}
+{{^listen}}
 <tr>
-<td colspan="6" height="8" bgcolor="{{wall}}" style="height:8px;background-color:{{wall}};font-size:0;line-height:0;">&nbsp;</td>
+{{cell 8 28 wall}}
+{{rest 28 site.paper 6}}
+{{cell 8 28 wall}}
+</tr>
+{{/listen}}
+<tr>
+{{rest 8 wall 8}}
 </tr>
 </table>
 

@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { changes, outline, render } from './email.mjs';
 
+const { site } = JSON.parse(readFileSync(new URL('../tokens.json', import.meta.url), 'utf8')).themes;
 const issue = {
   title: 'A title', note: 'My note.', opening: 'The opening.', listen: [],
   article_url: 'https://example.com/a', logo_url: 'https://example.com/logo.png',
@@ -14,6 +16,8 @@ test('the listening line follows the sound the article has', () => {
     const none = says([]);
     assert.equal(links(none.html), 1, `${lang}: only the button links to the article`);
     assert.doesNotMatch(none.html + none.text, /\bAI\b|\bIA\b/);
+    assert.ok(!none.html.includes(site.deepLine), `${lang}: the listening room goes with its line`);
+    assert.ok(says(['article']).html.includes(site.deepLine));
 
     assert.equal(links(says(['article']).html), 2);
     assert.match(says(['article']).text, new RegExp(reading));
