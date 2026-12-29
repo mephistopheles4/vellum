@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="{{word.lang}}">
+<html lang="{{lang}}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light only">
-<title>{{word.newsletter}}{{word.colon}} {{title}}</title>
+<title>{{newsletter}}{{colon}} {{title}}</title>
 <style>
 :root{color-scheme:light only}
 @media screen and (min-width:600px){.title{font-size:44px!important;line-height:48px!important}.first{padding:40px 36px 20px!important}.words{padding-right:36px!important}}
@@ -12,8 +12,8 @@
 </head>
 <body style="margin:0;padding:0;background-color:{{site.ground}};">
 <!-- The inbox shows this line after the subject. The email itself hides it. -->
-<div lang="{{word.lang}}" style="display:none;mso-hide:all;max-height:0;overflow:hidden;font-size:1px;line-height:1px;color:{{site.ground}};">{{preview}}</div>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="{{site.ground}}" lang="{{word.lang}}" style="width:100%;background-color:{{site.ground}};">
+<div lang="{{lang}}" style="display:none;mso-hide:all;max-height:0;overflow:hidden;font-size:1px;line-height:1px;color:{{site.ground}};">{{preview}}</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="{{site.ground}}" lang="{{lang}}" style="width:100%;background-color:{{site.ground}};">
 <tr>
 <td align="center" style="padding:0 0 24px;">
 
@@ -26,8 +26,8 @@
 </tr>
 </table>
 </td>
-<td align="left" valign="middle" style="padding:20px 0 18px 12px;font-family:{{font}};font-size:18px;line-height:22px;font-weight:bold;color:{{site.ink}};">Ayman&nbsp;Diab</td>
-<td align="right" valign="middle" style="padding:20px 14px 18px 12px;font-family:{{font}};font-size:18px;line-height:22px;color:{{site.ink}};">{{word.newsletter}}</td>
+<td align="left" valign="middle" style="padding:20px 0 18px 12px;font-family:{{font}};font-size:18px;line-height:22px;font-weight:bold;color:{{site.ink}};">{{author}}</td>
+<td align="right" valign="middle" style="padding:20px 14px 18px 12px;font-family:{{font}};font-size:18px;line-height:22px;color:{{site.ink}};">{{newsletter}}</td>
 </tr>
 </table>
 
@@ -43,7 +43,7 @@
 <!-- Your note starts here -->
 {{note}}
 <!-- Your note ends here -->
-<p style="margin:0;font-family:{{font}};font-size:18px;line-height:28px;font-weight:bold;color:{{site.ink}};">Ayman</p>
+<p style="margin:0;font-family:{{font}};font-size:18px;line-height:28px;font-weight:bold;color:{{site.ink}};">{{signature}}</p>
 </td>
 {{cell 8 0 wall}}
 </tr>
@@ -93,13 +93,13 @@
 <td colspan="4" align="left" bgcolor="{{site.paper}}" style="background-color:{{site.paper}};">
 <table role="presentation" cellpadding="0" cellspacing="0" border="0" align="left" style="margin-left:0;margin-right:auto;">
 <tr>
-<td align="center" bgcolor="{{site.ink}}" style="background-color:{{site.ink}};mso-padding-alt:14px 24px;"><p style="margin:0;line-height:22px;"><a href="{{article_url}}" style="display:inline-block;padding:14px 24px;border:1px solid {{site.ink}};font-family:{{font}};font-size:17px;line-height:22px;font-weight:bold;color:{{site.paper}};text-decoration:none;">{{word.read}}</a></p></td>
+<td align="center" bgcolor="{{site.ink}}" style="background-color:{{site.ink}};mso-padding-alt:14px 24px;"><p style="margin:0;line-height:22px;"><a href="{{article_url}}" style="display:inline-block;padding:14px 24px;border:1px solid {{site.ink}};font-family:{{font}};font-size:17px;line-height:22px;font-weight:bold;color:{{site.paper}};text-decoration:none;">{{button}}</a></p></td>
 </tr>
 </table>
 </td>
 {{cell 8 0 wall}}
 </tr>
-{{#listen}}
+{{#aside}}
 <tr>
 {{cell 8 26 wall}}
 {{cell 6 26 site.paper}}
@@ -110,7 +110,7 @@
 {{cell 8 26 wall}}
 </tr>
 
-<!-- The listening room, and its door. -->
+<!-- The dark room, and its door. -->
 <tr>
 {{cell 8 3 wall}}
 {{cell 6 3 wall}}
@@ -150,18 +150,18 @@
 </table>
 </td>
 <td class="words" colspan="2" align="left" valign="top" bgcolor="{{site.deep}}" style="background-color:{{site.deep}};padding:0 12px 26px 12px;word-break:break-word;">
-{{listen}}
+{{aside}}
 </td>
 {{cell 8 0 wall}}
 </tr>
-{{/listen}}
-{{^listen}}
+{{/aside}}
+{{^aside}}
 <tr>
 {{cell 8 28 wall}}
 {{rest 28 site.paper 6}}
 {{cell 8 28 wall}}
 </tr>
-{{/listen}}
+{{/aside}}
 <tr>
 {{rest 8 wall 8}}
 </tr>

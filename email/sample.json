@@ -1,19 +1,32 @@
 {
-  "logo_url": "{{logo_url}}",
   "en": {
+    "lang": "en-CA",
+    "newsletter": "Spare Keys",
+    "colon": ":",
+    "author": "Robin Roy",
+    "signature": "Robin",
+    "button": "Read the full article",
     "title": "The drawer where old keys go",
     "preview": "Eleven keys in a kitchen drawer, and eight of them open nothing I know.",
-    "article_url": "{{article_url}}",
     "note": "I found eleven keys in a kitchen drawer last week, and I could name the doors for three of them. This article is about the other eight.",
     "opening": "Every house I have lived in had one drawer for keys nobody could explain. We kept them because throwing out a key feels like locking yourself out. Then we moved, and the drawer came with us.",
-    "listen": ["article", "podcast"]
+    "aside": "The article ends with [a drawing of all eleven keys].",
+    "article_url": "{{article_url}}",
+    "logo_url": "{{logo_url}}"
   },
   "fr": {
+    "lang": "fr-CA",
+    "newsletter": "Clés en double",
+    "colon": " :",
+    "author": "Robin Roy",
+    "signature": "Robin",
+    "button": "Lire l’article au complet",
     "title": "Le tiroir aux vieilles clés",
     "preview": "Onze clés dans un tiroir de la cuisine, et huit qui n'ouvrent rien que je connaisse.",
-    "article_url": "{{article_url}}",
     "note": "La semaine dernière, j'ai trouvé onze clés dans un tiroir de la cuisine, et trois seulement me disaient quelque chose. Cet article parle des huit autres.",
     "opening": "Toutes les maisons où j'ai habité avaient un tiroir pour les clés que personne ne pouvait expliquer. On les gardait parce que jeter une clé, c'est un peu comme s'enfermer dehors. Puis on a déménagé, et le tiroir nous a suivis.",
-    "listen": ["article", "podcast"]
+    "aside": "L'article finit avec [un dessin des onze clés].",
+    "article_url": "{{article_url}}",
+    "logo_url": "{{logo_url}}"
   }
 }
