@@ -6,7 +6,7 @@
     "colon": ":",
     "listen": {
       "article": "You can also [listen to this article] on my site. The voice is AI.",
-      "podcast": "You can also listen to [a podcast about this article] on my site. The voices are AI.",
+      "podcast": "You can also listen to a podcast about this article on my site. The voices are AI.",
       "article+podcast": "You can also [listen to this article], or to [a podcast about it], on my site. The voices are AI."
     }
   },
