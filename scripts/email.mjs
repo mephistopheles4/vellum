@@ -45,7 +45,7 @@ function refuseWhatTheEditorBreaks(html) {
 
 export function render(lang, issue) {
   const word = words[lang];
-  for (const field of ['title', 'note', 'opening', 'article_url', 'logo_url']) {
+  for (const field of ['title', 'preview', 'note', 'opening', 'article_url', 'logo_url']) {
     if (!issue[field]?.trim()) throw new Error(`${lang}: "${field}" is empty`);
   }
   if (!Array.isArray(issue.listen)) throw new Error(`${lang}: "listen" must be a list: [], ["article"], ["podcast"] or both`);
@@ -74,7 +74,7 @@ export function render(lang, issue) {
 
   const html = fill(read('email/template.html'), {
     ...named('site', site), ...named('word', word), wall, font,
-    title: escape(issue.title), article_url: url, logo_url: escape(issue.logo_url),
+    title: escape(issue.title), preview: escape(issue.preview), article_url: url, logo_url: escape(issue.logo_url),
     note: paragraphs(issue.note).map((s) => p(escape(s), 18, 28, '0 0 10px')).join('\n'),
     opening: paragraphs(issue.opening).map((s) => p(escape(s), 18, 29, '0 0 14px')).join('\n'),
     listen: listen && p(escape(listen).replace(/\[([^\]]+)\]/g, link), 16, 25, '0', site.deepInk),

@@ -5,7 +5,7 @@ import { changes, outline, render } from './email.mjs';
 
 const { site } = JSON.parse(readFileSync(new URL('../tokens.json', import.meta.url), 'utf8')).themes;
 const issue = {
-  title: 'A title', note: 'My note.', opening: 'The opening.', listen: [],
+  title: 'A title', preview: 'A preview.', note: 'My note.', opening: 'The opening.', listen: [],
   article_url: 'https://example.com/a', logo_url: 'https://example.com/logo.png',
 };
 const links = (html) => html.split('href="https://example.com/a"').length - 1;
@@ -41,7 +41,7 @@ test('typed text shows as typed', () => {
 });
 
 test('an empty blank stops the build', () => {
-  for (const field of ['title', 'note', 'opening', 'article_url', 'logo_url']) {
+  for (const field of ['title', 'preview', 'note', 'opening', 'article_url', 'logo_url']) {
     for (const blank of [' ', undefined]) {
       assert.throws(() => render('fr', { ...issue, [field]: blank }), new RegExp(`fr: "${field}" is empty`));
     }
