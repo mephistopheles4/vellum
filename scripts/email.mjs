@@ -83,7 +83,7 @@ export function render(lang, issue) {
 // Tags, attributes, styles and words, one a line and in a fixed order, so only real changes differ.
 export function outline(html) {
   const lines = [];
-  const body = html.replace(/<!--[\s\S]*?-->/g, '').replace(/^[\s\S]*?<body[^>]*>|<\/body>[\s\S]*$/gi, '');
+  const body = html.replace(/<!--[\s\S]*?-->/g, '').replace(/^[\s\S]*?<body[^>]*>|<\/body>[\s\S]*$/gi, '').replace(/<\/[^>]*>/g, '');
   for (const [, tag, attrs, text] of body.matchAll(/<([a-z][\w-]*)((?:"[^"]*"|'[^']*'|[^>"'])*)>|([^<]+)/gi)) {
     if (tag) {
       if (/^tbody$/i.test(tag)) continue;
