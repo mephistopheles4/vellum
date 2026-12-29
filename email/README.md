@@ -15,8 +15,9 @@ Vellum holds no outside addresses, so the logo's and the article's stay blank he
 
 1. Copy `sample.json` to `private/issue.json` and fill it in, for both languages:
    - `logo_url`: the logo's address. Upload the picture to Cyberimpact and copy the address its editor gives it. If you can't get one, use the icon already public on the website. The website's host would then see readers' IP addresses when they open the email.
-   - `title`, `opening` and `article_url`: from the article. Leave a blank line between paragraphs.
+   - `title`, `opening` and `article_url`: from the article.
    - `note`: your own two or three lines. The template signs them.
+   - In any text, type `\n\n` between two paragraphs and `\"` for a straight quotation mark: `"One.\n\nTwo, \"quoted\"."`
    - `listen`: `["article"]` if the article can be listened to, `["podcast"]` if it has a podcast, both, or `[]` for neither. With `[]`, the listening line is left out.
 2. Run `node scripts/email.mjs fill email/private/issue.json`. It writes an HTML file and a text file for each language into `private/`.
 

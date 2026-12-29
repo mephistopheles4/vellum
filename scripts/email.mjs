@@ -32,7 +32,7 @@ const p = (html, size, height, margin, colour = site.ink) =>
 // An empty cell that draws a piece of wall, floor or line. Height 0 follows the row. No width takes what is left.
 function cell({ width, height, colour, span }) {
   const has = (n, text) => (Number(n) ? text : '');
-  return `<td${has(width, ` width="${width}"`)}${has(height, ` height="${height}"`)}${has(span, ` colspan="${span}"`)} bgcolor="${colour}" style="${has(width, `width:${width}px;`)}${has(height, `height:${height}px;`)}background-color:${colour};font-size:0;line-height:0;">&nbsp;</td>`;
+  return `<td aria-hidden="true"${has(width, ` width="${width}"`)}${has(height, ` height="${height}"`)}${has(span, ` colspan="${span}"`)} bgcolor="${colour}" style="${has(width, `width:${width}px;`)}${has(height, `height:${height}px;`)}background-color:${colour};font-size:0;line-height:0;">&nbsp;</td>`;
 }
 
 export function render(lang, issue) {
@@ -81,10 +81,11 @@ export function render(lang, issue) {
 }
 
 // Tags, attributes, styles and words, one a line and in a fixed order, so only real changes differ.
+// Of the closing tags only </a> counts: it says which words are the link.
 export function outline(html) {
   const lines = [];
-  const body = html.replace(/<!--[\s\S]*?-->/g, '').replace(/^[\s\S]*?<body[^>]*>|<\/body>[\s\S]*$/gi, '').replace(/<\/[^>]*>/g, '');
-  for (const [, tag, attrs, text] of body.matchAll(/<([a-z][\w-]*)((?:"[^"]*"|'[^']*'|[^>"'])*)>|([^<]+)/gi)) {
+  const body = html.replace(/<!--[\s\S]*?-->/g, '').replace(/^[\s\S]*?<body[^>]*>|<\/body>[\s\S]*$/gi, '').replace(/<\/(?!a\s*>)[^>]*>/gi, '');
+  for (const [, tag, attrs, text] of body.matchAll(/<(\/?[a-z][\w-]*)((?:"[^"]*"|'[^']*'|[^>"'])*)>|([^<]+)/gi)) {
     if (tag) {
       if (/^tbody$/i.test(tag)) continue;
       const found = [];
@@ -136,6 +137,11 @@ function main([command, ...args]) {
   if (!command || command === 'fill') {
     const issue = command ? JSON.parse(readFileSync(resolve(args[0]), 'utf8')) : JSON.parse(read('email/sample.json'));
     const done = ['en', 'fr'].filter((lang) => issue[lang]).map((lang) => [lang, render(lang, { logo_url: issue.logo_url, ...issue[lang] })]);
+    for (const lang of command ? Object.keys(words) : []) {
+      for (const field of ['article_url', 'logo_url']) {
+        if (issue[lang] && (issue[lang][field] ?? issue[field])?.includes('{{')) throw new Error(`${lang}: "${field}" still holds the sample's blank`);
+      }
+    }
     for (const [lang, out] of done) {
       if (!command && /https?:\/\//i.test(out.html + out.text)) throw new Error('The sample must keep its addresses blank');
       save(command ? 'email/private' : 'dist/email', `field-notes.${lang}`, out);
