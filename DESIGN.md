@@ -262,6 +262,11 @@ Every interactive primitive is keyboard-accessible, avoids inline JS style mutat
 - **Survey-Plate Réseau Field:** Pure-CSS `conic-gradient` crosshairs on `24px`/`16px` pitch (`--vl-grid` / `--vl-grid--deep`) compatible with `img-src 'none'` policies.
 - **Technical Code Plane & Morphological Matrix:** Cool blueprint tint (`#eaf0f6`) code listings paired with full-fill Pine/Ochre (`NOMINAL`/`REVIEW`) coupled-decision matrix tables.
 
+### Newsletter Email
+- **Plan:** `email/template.html` draws the newsletter as three rooms, one above the other on every screen: the title with a signed note, the article's opening with its button, and a dark listening room. A Structure Blue line starts at a circle, runs through both open doors, and stops at a square. Each door is a gap in the wall with a `4px` leaf beside it. With nothing to listen to, the third room goes and the plan closes under the button.
+- **Colours:** The `site` theme's light values, written as solid hex because email apps handle custom properties and transparency unevenly. Walls are ink at 80%, since full ink disappears in the apps that darken only an email's light areas.
+- **Build:** Tables, inline styles and Helvetica or Arial. The one style block only enlarges the title and the padding on wide screens, and the email works without it.
+
 ## Do's and Don'ts
 
 ### Do:

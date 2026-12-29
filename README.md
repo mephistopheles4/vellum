@@ -60,8 +60,9 @@ Import [`styles.css`](styles.css) for the full component kit (`vellum.css`, `too
 | [`behaviours.js`](behaviours.js) | Delegated `data-vl-*` interactions with zero external dependencies |
 | [`fonts/`](fonts/) | Self-hosted `Archivo Black`, `Archivo`, `Public Sans`, and `Chivo Mono` WOFF2 subsets + SIL OFL 1.1 texts |
 | [`dist/`](dist/) | Generated CSP-clean bundles (`tokens.css`, `vellum.bundle.css`, `vellum.behaviours.js`) |
+| [`email/`](email/) | The newsletter's email in English and French, and how to fill, check and send it |
 | [`bench/index.html`](bench/index.html) | Four-archetype specimen bench testing Workbench, Matrix, Document, and Site side by side |
-| [`scripts/`](scripts/) | `build.mjs` (bundle & CSP gate), `contrast.mjs` (WCAG AA ratios, and theme files against `tokens.json`), and `cards.mjs` (README/social SVGs) |
+| [`scripts/`](scripts/) | `build.mjs` (bundle & CSP gate), `contrast.mjs` (WCAG AA ratios, and theme files against `tokens.json`), `cards.mjs` (README/social SVGs), and `email.mjs` (the newsletter's email) |
 
 ## Used by
 
@@ -77,7 +78,7 @@ Import [`styles.css`](styles.css) for the full component kit (`vellum.css`, `too
 npm run check
 ```
 
-Rebuilds [`dist/`](dist/) (`build.mjs`), verifies the WCAG AA contrast ratios and that the theme files match `tokens.json` (`contrast.mjs`), and regenerates the light cotton README/social plates (`cards.mjs`). Requires Node 24+ with zero third-party npm dependencies.
+Rebuilds [`dist/`](dist/) (`build.mjs`), verifies the WCAG AA contrast ratios and that the theme files match `tokens.json` (`contrast.mjs`), regenerates the light cotton README/social plates (`cards.mjs`), and builds the sample newsletter email (`email.mjs`). Requires Node 24+ with zero third-party npm dependencies.
 
 ## License
 

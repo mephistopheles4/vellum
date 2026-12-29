@@ -1,0 +1,17 @@
+Ayman Diab
+{{word.newsletter}}
+
+{{title}}
+
+{{note}}
+
+Ayman
+
+----------------------------------------
+
+{{opening}}
+
+{{word.read}}{{word.colon}}
+{{article_url}}
+
+{{listen}}

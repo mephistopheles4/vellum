@@ -33,5 +33,7 @@ jobs:
           package-manager-cache: false
       - name: Build bundle and verify WCAG AA contrast
         run: npm run check
+      - name: Test the newsletter email
+        run: npm test
       - name: Verify committed dist and cards match source
-        run: git diff --exit-code -- dist/ docs/img/
+        run: git add -N dist/ docs/img/ && git diff --exit-code -- dist/ docs/img/
