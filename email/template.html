@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="{{word.lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light only">
+<title>{{word.newsletter}}: {{title}}</title>
+<style>
+:root{color-scheme:light only}
+@media screen and (min-width:600px){.title{font-size:44px!important;line-height:48px!important}.opening{padding-right:32px!important}}
+</style>
+</head>
+<body style="margin:0;padding:0;background-color:{{site.ground}};">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="{{site.ground}}" style="width:100%;background-color:{{site.ground}};">
+<tr>
+<td align="center" style="padding:24px 12px 32px;">
+
+<table role="presentation" width="640" align="center" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:640px;">
+<tr>
+<td width="44" height="44" align="center" valign="middle" bgcolor="{{site.ink}}" style="width:44px;height:44px;background-color:{{site.ink}};"><img src="{{logo_url}}" width="44" height="44" alt="A" style="display:block;width:44px;height:44px;border:0;font-family:{{font}};font-size:30px;line-height:44px;font-weight:bold;color:{{site.paper}};text-align:center;"></td>
+<td align="left" valign="middle" style="padding-left:12px;font-family:{{font}};font-size:18px;line-height:22px;font-weight:bold;color:{{site.ink}};">Ayman&nbsp;Diab</td>
+<td align="right" valign="middle" style="padding-left:12px;font-family:{{font}};font-size:18px;line-height:22px;color:{{site.ink}};">{{word.newsletter}}</td>
+</tr>
+</table>
+
+<table role="presentation" width="640" align="center" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:640px;">
+<tr>
+<td align="left" style="padding:34px 0 18px;"><h1 class="title" style="margin:0;font-family:{{font}};font-size:32px;line-height:36px;font-weight:bold;letter-spacing:-0.5px;color:{{site.ink}};">{{title}}</h1></td>
+</tr>
+<tr>
+<td align="left" style="padding:0 0 22px;">
+<!-- Your note starts here -->
+{{note}}
+<!-- Your note ends here -->
+<p style="margin:0;font-family:{{font}};font-size:18px;line-height:28px;font-weight:bold;color:{{site.ink}};">Ayman</p>
+</td>
+</tr>
+</table>
+
+<table role="presentation" width="640" align="center" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:640px;">
+<tr>
+{{cell 8 30}}
+{{cell 16 30}}
+{{cell 8 30 site.structure}}
+{{cell 16 30}}
+<td height="30" style="height:30px;font-size:0;line-height:0;">&nbsp;</td>
+{{cell 8 30}}
+</tr>
+<tr>
+{{cell 8 8 wall}}
+{{cell 16 8 site.paper}}
+{{cell 8 8 site.structure}}
+{{cell 16 8 site.paper}}
+<td height="8" bgcolor="{{wall}}" style="height:8px;background-color:{{wall}};font-size:0;line-height:0;">&nbsp;</td>
+{{cell 8 8 wall}}
+</tr>
+<tr>
+{{cell 8 0 wall}}
+{{cell 16 0 site.paper}}
+{{cell 8 0 site.structure}}
+{{cell 16 0 site.paper}}
+<td class="opening" align="left" bgcolor="{{site.paper}}" style="background-color:{{site.paper}};padding:24px 16px 12px 4px;">
+{{opening}}
+</td>
+{{cell 8 0 wall}}
+</tr>
+<tr>
+{{cell 8 0 wall}}
+{{cell 16 0 site.paper}}
+<td colspan="3" align="left" bgcolor="{{site.paper}}" style="background-color:{{site.paper}};padding:0 16px 30px 0;">
+<table role="presentation" cellpadding="0" cellspacing="0" border="0">
+<tr>
+<td align="center" bgcolor="{{site.ink}}" style="background-color:{{site.ink}};mso-padding-alt:14px 24px;"><a href="{{article_url}}" style="display:inline-block;padding:14px 24px;border:1px solid {{site.ink}};font-family:{{font}};font-size:17px;line-height:22px;font-weight:bold;color:{{site.paper}};text-decoration:none;">{{word.read}}</a></td>
+</tr>
+</table>
+{{listen}}
+</td>
+{{cell 8 0 wall}}
+</tr>
+<tr>
+<td colspan="6" height="8" bgcolor="{{wall}}" style="height:8px;background-color:{{wall}};font-size:0;line-height:0;">&nbsp;</td>
+</tr>
+</table>
+
+</td>
+</tr>
+</table>
+</body>
+</html>
